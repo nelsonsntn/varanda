@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4e5dd">
+<meta name="color-scheme" content="light dark">
+<title>Varanda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Varanda">
+<style>
+:root{
+  --papel:#f4e5dd; --cartao:#fbf4ef; --tinta:#2a1d17; --suave:#7a6257; --linha:#e5cfc2; --terra:#a5492f; --terra-fundo:#f0d6c9;
+  --n-conhecer:#b5552f; --n-expressar:#b07a1f; --n-cooperar:#4f7a4a; --n-negociar:#2f6f73; --n-desconfiar:#6b4a7a; --n-disputar:#a33a3a; --n-pensar:#3d4f7a; --n-ritual:#8a5a44;
+  --j0:#a5492f; --j1:#3d4f7a;
+  --acao:#a5492f; --acao-texto:#ffffff; --raio:14px;
+  --verso:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23a5492f'/%3E%3Cg fill='%23f4e5dd'%3E%3Cpath d='M24 8 L29 19 L24 24 L19 19Z M24 40 L29 29 L24 24 L19 29Z M8 24 L19 19 L24 24 L19 29Z M40 24 L29 19 L24 24 L29 29Z' fill-opacity='.45'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Cpath d='M0 0h9a9 9 0 0 1-9 9z M48 0v9a9 9 0 0 1-9-9z M0 48v-9a9 9 0 0 1 9 9z M48 48h-9a9 9 0 0 1 9-9z'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2' fill='%23a5492f'/%3E%3C/svg%3E");
+  color-scheme: light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#1b1411; --cartao:#271d19; --tinta:#f1e6df; --suave:#b8a197; --linha:#3e2f28; --terra:#e0896a; --terra-fundo:#3a2620;
+    --n-conhecer:#e0896a; --n-expressar:#d9aa55; --n-cooperar:#8fbf87; --n-negociar:#6fb3b6; --n-desconfiar:#b48fc6; --n-disputar:#e07a7a; --n-pensar:#8fa3d6; --n-ritual:#cf9a80;
+    --j0:#e0896a; --j1:#8fa3d6; --acao:#b5552f;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#1b1411; --cartao:#271d19; --tinta:#f1e6df; --suave:#b8a197; --linha:#3e2f28; --terra:#e0896a; --terra-fundo:#3a2620;
+  --n-conhecer:#e0896a; --n-expressar:#d9aa55; --n-cooperar:#8fbf87; --n-negociar:#6fb3b6; --n-desconfiar:#b48fc6; --n-disputar:#e07a7a; --n-pensar:#8fa3d6; --n-ritual:#cf9a80;
+  --j0:#e0896a; --j1:#8fa3d6; --acao:#b5552f;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.5 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+:root{--f-bg:var(--papel);--f-paper:var(--cartao);--f-ink:var(--tinta);--f-muted:var(--suave);--f-line:var(--linha);
+  --f-acento:var(--acao);--f-acento-texto:var(--acao-texto);--f-sombra:0 2px 6px rgba(80,30,10,.12),0 8px 24px rgba(80,30,10,.10)}
+body.grande{font-size:20px}
+button{font:inherit;color:inherit}
+.tit{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.etq{font-size:.72em;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);font-weight:600;margin:.6em 0 .2em}
+#app{max-width:640px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+#topo{padding:20px 16px 0}
+main{flex:1;padding:0 16px 48px}
+main h1.tit{font-size:1.45em;margin:.2em 0 .5em}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin:0 0 14px}
+.cartao.link{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.bt{display:inline-block;background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);border:0;border-radius:10px;padding:12px 18px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.bt.sec{background:transparent;color:var(--terra);-webkit-text-fill-color:var(--terra);border:1.5px solid var(--terra)}
+.bt.grande{display:block;width:100%;padding:15px;font-size:1.05em;margin:12px 0 0;text-align:center}
+.bt:disabled{opacity:.45;cursor:default}
+.lnk{background:none;border:0;color:var(--terra);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:.9em}
+.disc{color:var(--suave);font-size:.9em}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:4px 0 10px}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:600;margin-top:6px}
+label.marca{font-weight:400;display:flex;gap:8px;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{border:1px solid var(--linha);background:var(--cartao);border-radius:20px;padding:7px 13px;cursor:pointer;font-size:.9em;color:var(--tinta);-webkit-text-fill-color:currentColor}
+.chip.on{background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);border-color:var(--acao)}
+.chip.meio{background:var(--terra-fundo);border-color:var(--terra)}
+.pessoa{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--linha);padding:9px 0}
+.pessoa:last-child{border-bottom:0}
+.pessoa .nm{flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pessoa.fora .nm{color:var(--suave);font-weight:400}
+.pessoa input[type=checkbox]{width:22px;height:22px;accent-color:var(--terra)}
+.mini-chips{display:flex;gap:4px}
+.mini-chips button{border:1px solid var(--linha);background:none;border-radius:8px;padding:3px 8px;font-size:.78em;cursor:pointer;color:var(--suave)}
+.mini-chips button.on{border-color:var(--terra);color:var(--terra);font-weight:700}
+.x{background:none;border:0;color:var(--suave);font-size:1.1em;cursor:pointer;padding:4px 6px}
+.ff-body details{border-top:1px solid var(--f-line);padding-top:10px;margin-top:6px}
+.ff-body summary{cursor:pointer;color:var(--c);font-weight:600}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:10px 16px;border-radius:10px;z-index:60;font-size:.92em;max-width:90vw;display:none}
+.verso-carta{border-radius:14px;background:var(--verso);background-size:40px 40px;border:4px solid var(--cartao);box-shadow:var(--f-sombra)}
+
+/* ---------- tela de jogo ---------- */
+#jogo{position:fixed;inset:0;background:var(--papel);z-index:20;overflow:auto;display:none}
+#jogo.on{display:block}
+.jg{max-width:640px;margin:0 auto;padding:0 16px 60px}
+.jg-top{position:sticky;top:0;background:var(--papel);display:flex;align-items:center;gap:8px;padding:12px 0 10px;border-bottom:1px solid var(--linha);margin-bottom:14px;z-index:2}
+.jg-top .jg-tit{flex:1;min-width:0;line-height:1.15}
+.jg-top small{display:block;color:var(--c);font-weight:600;font-size:.72em;text-transform:uppercase;letter-spacing:.1em}
+.jg-top b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.15em}
+.jg-top button{border:1px solid var(--linha);background:var(--cartao);border-radius:999px;min-width:40px;height:40px;padding:0 12px;cursor:pointer;font-size:.9em}
+.q{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.45em;line-height:1.25;margin:.3em 0 .5em}
+.q.grande{font-size:2em}
+.vez{display:inline-flex;flex-direction:column;background:var(--cartao);border:1px solid var(--linha);border-left:5px solid var(--c,var(--terra));border-radius:10px;padding:6px 14px;margin:2px 0 8px}
+.vez small{font-size:.7em;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);font-weight:600}
+.vez b{font-size:1.2em}
+.aviso{background:var(--terra-fundo);border-radius:10px;padding:8px 12px;margin:6px 0}
+.caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin:10px 0}
+.caixa h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-weight:600}
+.passe{text-align:center;padding-top:10px}
+.passe .verso-carta{width:150px;aspect-ratio:2/3;margin:10px auto 18px}
+.passe-nome{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.2em;margin:0 0 4px;line-height:1.1}
+.segredo{border:2px dashed var(--terra);border-radius:var(--raio);padding:10px 16px 16px;background:var(--cartao)}
+.escolhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}
+.escolhas.nums{grid-template-columns:repeat(5,1fr)}
+.escolhas button{border:1.5px solid var(--linha);background:var(--papel);border-radius:12px;padding:14px 8px;font-weight:600;cursor:pointer;font-size:1.05em}
+.escolhas button.on{background:var(--acao);border-color:var(--acao);color:#fff;-webkit-text-fill-color:#fff}
+.cron{font-family:Fraunces,Georgia,serif;font-size:3.2em;font-weight:600;text-align:center;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.cron-bts{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.cron-bts button{border:1px solid var(--linha);background:var(--cartao);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.88em}
+ol.emo{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ol.emo li{background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:8px 10px}
+ol.emo b{color:var(--terra);margin-right:6px}
+.figura{background:#fff;color:#2a1d17;border-radius:12px;padding:10px;max-width:320px;margin:8px auto}
+.fig{display:block;width:100%;height:auto}
+.fig *{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fig .p{fill:currentColor}
+.notas{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--linha);padding:6px 0}
+.notas span{flex:1}
+.notas button{width:38px;height:38px;border-radius:10px;border:1px solid var(--linha);background:var(--cartao);cursor:pointer;font-weight:700}
+.notas button.on{background:var(--acao);color:#fff;border-color:var(--acao)}
+.placar{list-style:none;padding:0;margin:0}
+.placar li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--f-line)}
+.placar li span{flex:1}
+.placar li b{min-width:2.2em;text-align:right}
+.placar button{width:34px;height:34px;border-radius:999px;border:1px solid var(--f-line);background:none;cursor:pointer}
+.degrau{display:flex;gap:6px}
+.degrau span{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--linha);font-weight:700;color:var(--suave)}
+.degrau span.on{background:var(--n-conhecer);border-color:var(--n-conhecer);color:#fff}
+.estoque{font-family:Fraunces,Georgia,serif;font-size:2.6em;font-weight:600;line-height:1}
+.peixes{letter-spacing:2px;font-size:1.2em;line-height:1.6;word-break:break-all}
+.grade9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:330px;margin:14px auto}
+.grade9 button{aspect-ratio:1;border-radius:16px;border:2px solid var(--linha);background:var(--cartao);font-family:Fraunces,Georgia,serif;font-size:2em;font-weight:600;cursor:pointer}
+.grade9 button.d0{background:var(--j0);border-color:var(--j0);color:#fff}
+.grade9 button.d1{background:var(--j1);border-color:var(--j1);color:#fff}
+.grade9 button.trio{outline:4px solid var(--n-expressar);outline-offset:2px}
+.lados{display:flex;gap:8px;margin:6px 0}
+.lados div{flex:1;border-radius:10px;padding:8px 10px;border:2px solid var(--linha);background:var(--cartao)}
+.lados div.on{border-color:var(--cl)}
+.lados b{color:var(--cl)}
+.fileira{display:flex;align-items:center;gap:6px;min-height:58px;border-bottom:1px solid var(--linha);padding:4px 0}
+.fileira small{width:22px;color:var(--suave)}
+.palito{width:14px;height:50px;border-radius:7px;background:#d9b483;border:2px solid #9b7442;cursor:pointer;padding:0}
+.palito.sel{background:var(--terra);border-color:var(--terra);transform:translateY(-6px)}
+.tabela{width:100%;border-collapse:collapse;margin:8px 0}
+.tabela th,.tabela td{border-bottom:1px solid var(--linha);padding:6px 4px;text-align:center}
+.tabela th:first-child,.tabela td:first-child{text-align:left}
+.tabela td.ganha{font-weight:700;color:var(--terra)}
+.campo{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--linha)}
+.campo span{flex:1}
+.campo b{font-size:1.4em;min-width:2em;text-align:center}
+.campo button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);background:var(--papel);font-size:1.3em;cursor:pointer}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.times .caixa{margin:0}
+.times button{display:block;width:100%;text-align:left;border:1px solid var(--linha);background:var(--papel);border-radius:8px;padding:7px 10px;margin:5px 0;cursor:pointer}
+.lista-enig button{display:flex;justify-content:space-between;width:100%;text-align:left;border:1px solid var(--linha);background:var(--cartao);border-radius:12px;padding:12px 14px;margin:0 0 8px;cursor:pointer}
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topo"></header>
+  <main id="main"></main>
+</div>
+<div id="jogo"></div>
+
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+</script>
+<script>
+/*DADOS-INICIO*/
+const DADOS = {"rituais":[{"id":"abertura","nome":"Abertura — \"Vestir o personagem\"","quando":"antes de qualquer jogo de Desconfiar ou Negociar","texto":"A partir de agora, ninguém aqui é quem é. Pode blefar, esconder, fazer acordo e quebrar acordo — dentro do jogo. O que acontece na varanda fica na varanda. Toquem todos no celular para dizer \"combinado\"."},{"id":"revelacao","nome":"Revelação","quando":"fim de cada jogo de segredo","texto":"Hora de mostrar as cartas. Cada um conta qual era seu papel ou sua palavra — e qual foi o momento em que quase foi pego."},{"id":"desfazer_o_papel","nome":"Desfazer o papel","quando":"depois de Desconfiar, Negociar ou Disputar","texto":"Antes de seguir: cada um diz uma jogada de outra pessoa que achou esperta, engraçada ou bonita."},{"id":"fechamento","nome":"Fechamento — \"Elogio certeiro\"","quando":"sempre o último momento da noite","texto":"O celular passa de mão em mão. Quem estiver com ele diz para alguém da mesa uma coisa específica que essa pessoa fez ou disse hoje e que você admirou. \"Você é legal\" não vale — tem que dizer o quê."}],"fichas":[{"num":1,"id":"eu_aposto_que_voce","nome":"Eu aposto que você","naipe":"conhecer","pessoas":"3 a 10 pessoas","min":3,"max":10,"idade":6,"tempo":"10–20 min","minutos":20,"material":"","app":"sorteia quem é o alvo da rodada (dando mais vezes a quem foi menos alvo) e mostra uma pergunta sobre ele.","materialTexto":"","pontos":"acertou, 2 pontos. Chegou perto (o alvo decide), 1 ponto. O alvo ganha 1 ponto se ninguém acertar.","portras":"curiosidade pelo outro, perceber que quem é próximo continua tendo surpresas, prestar atenção nos gostos e no jeito de pensar de cada um.","passos":["O app mostra a pergunta e passa o celular ao alvo, que digita sua resposta em segredo e toca \"pronto\".","Cada um dos outros diz em voz alta sua aposta.","O alvo revela a resposta — e, se quiser, conta por quê."],"variacoes":["*Com crianças:* perguntas com duas opções (\"praia ou montanha?\"), respostas mais rápidas.","*Espelho:* o alvo tenta prever o que os outros apostaram sobre ele."]},{"num":2,"id":"degraus","nome":"Degraus","naipe":"conhecer","pessoas":"2 a 6 pessoas","min":2,"max":6,"idade":12,"tempo":"15–30 min","minutos":30,"material":"","app":"sorteia perguntas do degrau atual e cuida da subida por votação secreta.","materialTexto":"","pontos":"nenhum.","portras":"revelação recíproca e gradual — o mecanismo pelo qual a intimidade cresce. Treina ouvir sem interromper, mostrar-se na mesma medida que o outro e respeitar o ritmo do grupo.","passos":["Todos começam no Degrau 1 (leve).","Quem estiver com o celular lê a pergunta e responde. Depois, **todos** respondem a mesma pergunta, cada um na sua vez. Ninguém só pergunta: todo mundo se mostra.","A cada três perguntas, o app pergunta: \"Subir um degrau?\". O celular passa e cada um vota \"sim\" ou \"ainda não\" em segredo. Só se sobe se todos disserem sim — e ninguém fica sabendo quem disse não.","\"Passo\" está sempre disponível, sem explicação.","A última pergunta é sempre: \"O que você leva desta conversa?\""],"variacoes":["*Dupla:* pai e filho, casal, dois amigos. É o modo mais forte deste jogo.","*Só ida:* três perguntas de cada degrau, subindo sempre (quando o grupo já combinou antes)."]},{"num":3,"id":"mesma_frase_outro_tom","nome":"Mesma frase, outro tom","naipe":"expressar","pessoas":"3 a 12 pessoas","min":3,"max":12,"idade":6,"tempo":"10 min","minutos":10,"material":"","app":"mostra a todos uma frase neutra e quatro emoções possíveis; mostra só ao ator qual é a sua.","materialTexto":"","pontos":"cada um que acertar ganha 1. O ator ganha 1 por pessoa que acertou — ser claro compensa.","portras":"perceber que o tom diz mais que as palavras, expressar emoções com clareza e ler o rosto e a voz dos outros.","passos":["Todos veem a frase e as quatro opções de emoção.","O ator recebe o celular e vê, em segredo, qual das quatro é a sua.","Ele diz a frase com aquela emoção (pode usar rosto e corpo, não pode mudar as palavras).","Os outros, ao mesmo tempo, mostram com os dedos o número da emoção que acham (1 a 4)."],"variacoes":["*Só a voz:* o ator fica de costas.","*Só o rosto:* sem som, o ator só mexe a boca.","*Difícil:* emoções sutis (ironia, saudade, desconfiança)."]},{"num":4,"id":"desenhe_o_que_eu_digo","nome":"Desenhe o que eu digo","naipe":"expressar","pessoas":"3 a 10 pessoas","min":3,"max":10,"idade":7,"tempo":"10–15 min","minutos":15,"material":"precisa de papel e lápis","app":"mostra só ao descritor uma figura feita de formas simples; controla o tempo.","materialTexto":"","pontos":"o descritor dá a cada desenho de 0 a 3 pelo quanto se parece. Cada desenhista fica com seus pontos; o descritor ganha a soma dividida pelo número de desenhistas (arredondada para cima).","portras":"o que é óbvio para quem fala não é óbvio para quem ouve. A comparação entre as rodadas mostra, sem precisar dizer, que perguntar e conferir faz a comunicação dar certo.","passos":["O descritor olha a figura e esconde o celular.","**Rodada muda:** ele descreve a figura em até 2 minutos. Sem gestos. Os outros desenham **sem fazer perguntas**.","Todos mostram os desenhos; o app mostra a figura original.","**Rodada com perguntas:** nova figura, novo descritor, mas agora os desenhistas podem perguntar à vontade.","Comparem as duas rodadas."],"variacoes":["*Fácil:* figuras de 2 ou 3 formas.","*De costas:* descritor e desenhistas ficam de costas um para o outro."]},{"num":5,"id":"contagem_em_silencio","nome":"Contagem em silêncio","naipe":"cooperar","pessoas":"3 a 15 pessoas","min":3,"max":15,"idade":5,"tempo":"5–10 min","minutos":10,"material":"","app":"mostra a meta (por padrão, o dobro do número de jogadores), cronometra e guarda o recorde da mesa.","materialTexto":"","pontos":"o grupo vence ao chegar na meta. O app registra o recorde.","portras":"sentir o grupo, segurar o impulso de falar, esperar o momento certo — e perceber que, quando alguém domina, o grupo falha, e quando ninguém se arrisca, também.","passos":["Alguém diz \"1\". Depois, qualquer um pode dizer o próximo número.","Não se combina ordem, não se faz sinal, ninguém olha o relógio.","Se duas pessoas falarem ao mesmo tempo, volta para o 1.","Uma pessoa não pode dizer dois números seguidos."],"variacoes":["veja o banco de variações (olhos fechados, alfabeto, de trás para frente etc.)."]},{"num":6,"id":"resgate","nome":"Resgate","naipe":"cooperar","pessoas":"3 a 6 pessoas","min":3,"max":6,"idade":9,"tempo":"10–15 min","minutos":15,"material":"","app":"reparte as pistas de um enigma entre os jogadores (cada um vê as suas em segredo), conta o tempo e recebe a resposta.","materialTexto":"","pontos":"cooperativo — ou o grupo escapa, ou não. O app guarda o tempo.","portras":"todo mundo tem uma peça indispensável, inclusive o mais quieto. Treina comunicar com precisão, perguntar, organizar a conversa e incluir todos.","passos":["O app anuncia a situação (\"Vocês estão presos no farol. O cofre tem a chave da porta.\").","O celular passa: cada um lê suas pistas e devolve. **Ninguém pode mostrar a tela, só dizer em voz alta o que leu.**","Vocês têm 8 minutos para descobrir a resposta juntos.","No fim, digitam a resposta."],"variacoes":["*Uma pista de cada vez:* cada pessoa só pode dizer uma pista quando alguém perguntar algo que tenha a ver com ela.","*Pista falsa (12+):* uma das pistas é falsa, e o grupo precisa descobrir qual."]},{"num":7,"id":"mercado_de_trocas","nome":"Mercado de trocas","naipe":"negociar","pessoas":"4 a 8 pessoas","min":4,"max":8,"idade":10,"tempo":"15–20 min","minutos":20,"material":"precisa de papeizinhos","app":"sorteia em segredo para cada um uma encomenda (as 3 mercadorias que precisa juntar) e uma mão inicial de 4 mercadorias; no meio do jogo, anuncia uma reviravolta.","materialTexto":"papeizinhos com o nome das mercadorias (ou o desenho). Mercadorias: maçã, pão, peixe, queijo, mel, lã. Seis de cada; o que sobra fica num monte, o **banco**.","pontos":"encomenda completa, 5 pontos. Cada mercadoria da encomenda que você tem, 1 ponto (se incompleta). Quem ajudou outra pessoa a completar a encomenda (ela diz quem) ganha 1 ponto por ajuda.","portras":"descobrir o que o outro quer sem ele dizer, decidir em quem confiar, construir (ou perder) reputação, perceber que ajudar também rende.","passos":["O celular passa: cada um vê sua encomenda e sua mão e pega os papeizinhos correspondentes. A encomenda fica em segredo.","Durante 8 minutos, todos andam e negociam. Trocas de papeizinho são feitas na hora. **Promessas para depois são permitidas — e não obrigam ninguém.**","No minuto 4, o app anuncia uma reviravolta.","No fim, cada um revela a encomenda."],"variacoes":["*Mercado aberto:* encomendas reveladas desde o início — vira um jogo de generosidade e eficiência.","*Mercador desonesto (12+):* um jogador recebe a encomenda secreta de \"terminar com o maior número de papeizinhos\"."]},{"num":8,"id":"ilha_dos_recursos","nome":"Ilha dos recursos","naipe":"negociar","pessoas":"3 a 8 pessoas","min":3,"max":8,"idade":9,"tempo":"15 min","minutos":15,"material":"","app":"controla o estoque de peixes da ilha, recolhe as escolhas secretas e anuncia eventos.","materialTexto":"","pontos":"cada um soma seus peixes. Se a ilha chegar viva ao fim da 6ª rodada, **todos** ganham 5 peixes de bônus. Se esvaziar, ninguém ganha bônus.","portras":"o dilema entre o interesse de cada um e o bem de todos. Treina confiar e verificar, perdoar ou punir, propor regras e reconstruir confiança depois de uma traição.","passos":["A ilha começa com 4 peixes por jogador.","Cada rodada: **2 minutos de conversa livre**. Depois, o celular passa e cada um escolhe em segredo: **Cuidar** (pescar 1 peixe) ou **Pegar** (pescar 3).","O app revela **quantos** pegaram, não **quem**. Cada um recebe seus peixes; o estoque diminui.","O que sobrou se reproduz: o estoque cresce metade do que restou (arredondando para baixo), até o limite inicial.","Se o estoque não der para todos, quem escolheu Pegar não recebe nada nessa rodada, e os que cuidaram recebem 1 enquanto houver peixe.","São 6 rodadas, ou até a ilha ficar vazia. Algumas rodadas trazem um evento."],"variacoes":["*Às claras:* o app revela quem pegou. Muda tudo: a reputação entra em jogo.","*Conselho:* antes da rodada 4, o grupo pode votar uma regra (ex.: \"quem pegar paga 2 peixes de multa\")."]},{"num":9,"id":"dois_fatos_e_uma_invencao","nome":"Dois fatos e uma invenção","naipe":"desconfiar","pessoas":"3 a 10 pessoas","min":3,"max":10,"idade":8,"tempo":"10–15 min","minutos":15,"material":"","app":"sorteia um tema para quem vai contar, para ajudar a pensar, e marca os votos.","materialTexto":"","pontos":"quem acertou ganha 1. Quem contou ganha 1 por pessoa enganada.","portras":"de um lado, construir uma história crível e controlar o rosto; do outro, ouvir detalhes, fazer boas perguntas e desconfiar com critério. E, em família, ouvir histórias que ninguém conhecia.","passos":["Quem conta recebe um tema (pode ignorar) e tem 1 minuto para pensar.","Conta três coisas sobre a própria vida: duas verdadeiras e uma inventada, em qualquer ordem.","Os outros podem fazer **uma pergunta cada** sobre qualquer das três.","Todos votam ao mesmo tempo, mostrando 1, 2 ou 3 dedos.","Revelação — e quem contou fala mais sobre a história verdadeira que mais surpreendeu."],"variacoes":["*Com crianças:* \"uma verdade e uma invenção\", só duas frases.","*Tema único:* todos contam sobre o mesmo tema na mesma rodada."]},{"num":10,"id":"palavra_irma","nome":"Palavra-irmã","naipe":"desconfiar","pessoas":"4 a 10 pessoas","min":4,"max":10,"idade":8,"tempo":"10 min","minutos":10,"material":"","app":"mostra a cada um, em segredo, uma palavra. Todos recebem a mesma, menos um, que recebe uma parecida — e não sabe que é o diferente.","materialTexto":"","pontos":"o diferente escapa, 3 pontos para ele. É pego mas adivinha a palavra, 2 para ele. É pego e erra, 1 para cada um dos outros.","portras":"calibrar o quanto se revela, ler pequenas incoerências, sustentar a dúvida sem acusar cedo demais — e desconfiar até de si mesmo.","passos":["O celular passa; cada um vê sua palavra.","Em ordem, cada um diz **uma palavra** ligada à sua. Não seja óbvio demais, ou o diferente percebe. Nem vago demais, ou vão desconfiar de você.","Duas voltas.","Todos apontam ao mesmo tempo quem acham que é o diferente.","Se o mais apontado for o diferente, ele ainda tem uma chance: adivinhar a palavra dos outros."],"variacoes":["*Dois diferentes* (7 ou mais pessoas).","*Em branco:* o diferente não recebe palavra e sabe disso — precisa fingir."]},{"num":11,"id":"debate_relampago","nome":"Debate relâmpago","naipe":"disputar","pessoas":"4 a 12 pessoas em 2 equipes","min":4,"max":12,"idade":11,"tempo":"15 min","minutos":15,"material":"","app":"sorteia a tese, sorteia os lados, controla os tempos e recolhe os votos.","materialTexto":"","pontos":"resumo aceito na primeira tentativa, 1 ponto. Vencer a votação, 2 pontos.","portras":"argumentar, ouvir para entender e não só para responder, discordar sem desrespeitar. A regra do resumo obriga a escutar de verdade.","passos":["O app sorteia uma tese absurda e qual equipe defende.","**Equipe A:** 1 minuto a favor.","**Equipe B:** antes de rebater, resume o argumento de A em até 20 segundos. A diz \"foi isso\" ou \"não foi\". Se não foi, B tenta mais uma vez. Depois, 1 minuto contra.","**Equipe A:** resume o argumento de B do mesmo jeito e tem 30 segundos de réplica.","Votação secreta pelo celular: cada um dá ao argumento **da outra equipe** uma nota de 1 a 3 — o quanto aquilo o fez pensar. Vence a equipe com a maior média."],"variacoes":["*Troca de lado:* na segunda tese, cada equipe defende o contrário do que acha.","*Solo:* duelos de uma pessoa contra outra."]},{"num":12,"id":"quem_conhece_mais","nome":"Quem conhece mais","naipe":"disputar","pessoas":"4 a 12 pessoas em 2 times","min":4,"max":12,"idade":6,"tempo":"15 min","minutos":15,"material":"","app":"sorteia uma pessoa da mesa e uma pergunta sobre ela; marca o placar.","materialTexto":"","pontos":"acertou, 2 pontos. Os dois acertaram, 1 para cada.","portras":"reparar no outro e lembrar do que ele já contou, num clima de torcida. Perder e ganhar com bom humor — e o \"Desfazer o papel\" no fim ajuda nisso.","passos":["O app mostra a pergunta sobre {nome}. A pessoa digita a resposta em segredo.","Cada time combina, em voz baixa, um palpite (o time de {nome} joga sem a ajuda dela).","Revelação.","**Rodada relâmpago** no fim: 5 perguntas rápidas, times respondem em voz alta, quem falar primeiro e acertar pontua."],"variacoes":["*Gerações:* um time de mais velhos, um de mais novos, com perguntas sobre o outro time."]},{"num":13,"id":"soma_quinze","nome":"Soma quinze","naipe":"pensar","pessoas":"2 pessoas","min":2,"max":2,"idade":9,"tempo":"5–10 min","minutos":10,"material":"","app":"mostra os números de 1 a 9 na mesa e marca de quem é cada um; avisa quando alguém vence.","materialTexto":"","pontos":"vitória, 1 ponto. Empate, nada.","portras":"pensar duas jogadas à frente, atacar e defender ao mesmo tempo, perceber a ameaça do outro antes que ela apareça. (Segredo para depois: é um jogo da velha disfarçado. Num quadrado mágico 3×3, toda linha soma 15.)","passos":["Os números de 1 a 9 estão livres no centro.","Na sua vez, pegue um número que ainda esteja livre.","Vence quem primeiro tiver **três números que somem exatamente 15** (entre todos os que pegou, não precisam ser os últimos).","Se os nove acabarem sem ninguém fechar 15, empate.","Na revanche, começa quem foi o segundo."],"variacoes":["*Soma vinte:* números de 1 a 12, quatro números somando 26 — mais longo e mais difícil.","*Com papeizinhos:* nove papeizinhos numerados na mesa, sem celular."]},{"num":14,"id":"palitos","nome":"Palitos","naipe":"pensar","pessoas":"2 pessoas ou 2 times","min":2,"max":12,"idade":8,"tempo":"5 min","minutos":5,"material":"palitos opcionais","app":"mostra as fileiras e tira os palitos que você tocar. Também dá para jogar com palitos de verdade.","materialTexto":"","pontos":"vitória, 1 ponto. Joguem em melhor de cinco.","portras":"existe uma estratégia perfeita para este jogo, e descobri-la juntos, partida após partida, é metade da graça. Treina procurar padrões, analisar a derrota sem drama e explicar o raciocínio ao outro.","passos":["Arme quatro fileiras: 1, 3, 5 e 7 palitos.","Na sua vez, tire **quantos palitos quiser, mas de uma fileira só** (pelo menos um).","Quem tirar o último palito **perde**."],"variacoes":["*Último ganha:* quem tira o último palito vence (a estratégia muda no final).","*Fileiras sorteadas:* o app sorteia de 3 a 5 fileiras com tamanhos diferentes."]},{"num":15,"id":"leilao_as_cegas","nome":"Leilão às cegas","naipe":"pensar","pessoas":"2 a 5 pessoas","min":2,"max":5,"idade":10,"tempo":"15 min","minutos":15,"material":"","app":"guarda em segredo os lances de cada um, revela os prêmios um a um e soma os pontos.","materialTexto":"","pontos":"soma dos prêmios ganhos.","portras":"administrar recursos que acabam, prever o que o outro vai gastar, decidir quando vale a pena disputar e quando é melhor deixar o outro gastar à toa.","passos":["Cada jogador tem os lances de 1 a 10, cada um só pode ser usado uma vez.","Os prêmios, também de 1 a 10, aparecem em ordem sorteada, um por rodada.","Quando o prêmio aparece, o celular passa e cada um escolhe em segredo um dos seus lances.","Revelação: o maior lance leva o prêmio. Se houver empate no maior lance, ninguém leva, e o prêmio se acumula para a rodada seguinte.","Lance usado não volta."],"variacoes":["*Com papeizinhos:* cada um tem dez papeizinhos numerados e os mostra ao mesmo tempo.","*Prêmio à vista:* o app mostra desde o início a ordem de todos os prêmios — vira puro planejamento."]},{"num":16,"id":"dois_tercos","nome":"Dois terços","naipe":"pensar","pessoas":"3 a 12 pessoas","min":3,"max":12,"idade":12,"tempo":"10 min","minutos":10,"material":"","app":"recolhe em segredo os números, calcula a média e mostra quem chegou mais perto do alvo.","materialTexto":"","pontos":"quem vence a rodada ganha 1 ponto (empate, todos os empatados ganham).","portras":"pensar no que o outro pensa — e no que o outro pensa que você pensa. Cada rodada mostra até onde o grupo vai nesse raciocínio, e que ser esperto demais também perde.","passos":["Cada um escolhe em segredo um número inteiro de 0 a 100.","O app calcula a média de todos os números e o **alvo**: dois terços dessa média.","Vence a rodada quem escolheu o número mais perto do alvo.","O app mostra todos os números. Conversem um minuto sobre o que cada um pensou.","Cinco rodadas."],"variacoes":["*Metade:* o alvo é metade da média.","*Às cegas:* o app só mostra o alvo e o vencedor, não os números de cada um."]},{"num":17,"id":"campos_de_feijao","nome":"Campos de feijão","naipe":"pensar","pessoas":"2 a 4 pessoas","min":2,"max":4,"idade":10,"tempo":"10 min","minutos":10,"material":"feijões opcionais","app":"sorteia o valor de cada campo, recolhe em segredo a divisão de cada jogador e mostra quem levou cada campo.","materialTexto":"","pontos":"soma dos campos conquistados.","portras":"não existe uma divisão sempre melhor — tudo depende do que o outro faz. Treina ler as tendências do adversário, variar para não ficar previsível e decidir entre concentrar e espalhar.","passos":["Há três campos: A, B e C. A cada rodada, o app sorteia quanto vale cada um (de 1 a 4 pontos).","Cada jogador divide em segredo **12 feijões** entre os três campos, do jeito que quiser.","Revelação: em cada campo, quem pôs mais feijões leva os pontos daquele campo. Empate no maior, ninguém leva.","Cinco rodadas."],"variacoes":["*Com feijões:* cada um esconde os feijões nas mãos ou em três copinhos e todos revelam juntos.","*Quatro campos:* com 15 feijões."]}],"bancos":{"apostaCriancas":["Cachorro ou gato?","Pizza ou macarrão?","Dia ou noite?","Desenho ou videogame?","Pega-pega ou esconde-esconde?","Chocolate ou morango?","Mar ou piscina?","Pirata ou astronauta?","Dinossauro ou dragão?","Bicicleta ou patinete?","Brigadeiro ou bolo?","Inverno ou verão?","Contar história ou ouvir história?","Cantar ou dançar?","Acordar com beijo ou com música?"],"aposta":[{"t":"Qual sobremesa {nome} escolheria se só pudesse comer uma pelo resto da vida?","i":0,"p":1},{"t":"Que animal {nome} gostaria de ser por um dia?","i":0,"p":1},{"t":"Praia ou montanha: o que {nome} escolhe?","i":0,"p":1},{"t":"Qual superpoder {nome} escolheria?","i":0,"p":1},{"t":"De que cor {nome} pintaria o próprio quarto, se pudesse escolher qualquer uma?","i":0,"p":1},{"t":"Qual desenho, filme ou série {nome} veria de novo agora mesmo?","i":0,"p":1},{"t":"Doce ou salgado: o que {nome} escolhe no lanche da tarde?","i":0,"p":1},{"t":"Se {nome} ganhasse um dia sem nenhuma obrigação, como começaria a manhã?","i":0,"p":1},{"t":"Que comida {nome} nunca, de jeito nenhum, comeria?","i":0,"p":1},{"t":"Que profissão {nome} queria ter quando era bem criança?","i":0,"p":1},{"t":"Se {nome} pudesse ter qualquer bicho de estimação, qual seria?","i":0,"p":1},{"t":"Qual é o barulho que {nome} mais detesta?","i":0,"p":1},{"t":"Em que lugar da casa {nome} mais gosta de ficar?","i":0,"p":1},{"t":"Calor ou frio: o que {nome} prefere?","i":0,"p":1},{"t":"Se {nome} pudesse jantar com qualquer personagem de história, quem seria?","i":0,"p":1},{"t":"Que brincadeira de infância {nome} ainda toparia hoje?","i":0,"p":1},{"t":"O que {nome} levaria para uma ilha deserta (só uma coisa)?","i":0,"p":1},{"t":"Qual fruta {nome} acha a mais sem graça?","i":0,"p":1},{"t":"Se {nome} fosse um sabor de sorvete, qual seria?","i":0,"p":1},{"t":"Qual é o medo bobo de {nome} (barata, escuro, palhaço…)?","i":0,"p":1},{"t":"{nome} prefere acordar cedo ou dormir tarde?","i":0,"p":1},{"t":"Em que época do ano {nome} fica mais feliz?","i":0,"p":1},{"t":"Que música {nome} cantaria num karaokê?","i":0,"p":1},{"t":"Se {nome} pudesse morar em outro país, qual escolheria?","i":0,"p":1},{"t":"Qual é a mania mais engraçada de {nome}?","i":0,"p":1},{"t":"Se {nome} pudesse inventar um feriado, o que se comemoraria?","i":0,"p":1},{"t":"O que {nome} faria primeiro se ficasse invisível por uma hora?","i":0,"p":1},{"t":"Qual é a palavra que {nome} mais fala?","i":0,"p":1},{"t":"Chuva lá fora: {nome} prefere ler, ver filme, dormir ou sair na chuva?","i":0,"p":1},{"t":"Que objeto {nome} salvaria primeiro de um incêndio (pessoas e bichos já estão salvos)?","i":0,"p":1},{"t":"Se {nome} tivesse um restaurante, qual seria o prato principal?","i":0,"p":1},{"t":"Que esporte {nome} jogaria numa olimpíada da família?","i":0,"p":1},{"t":"Que idade {nome} gostaria de ter para sempre?","i":0,"p":1},{"t":"Se {nome} pudesse conversar com um animal, qual escolheria?","i":0,"p":1},{"t":"Que cheiro faz {nome} lembrar de casa?","i":0,"p":1},{"t":"Que tarefa de casa {nome} mais detesta?","i":0,"p":1},{"t":"Se a vida de {nome} virasse filme, seria comédia, aventura, drama ou terror?","i":0,"p":1},{"t":"Qual é o lanche perfeito de {nome} para uma viagem de carro?","i":0,"p":1},{"t":"Se {nome} pudesse voltar no tempo para ver qualquer época, qual escolheria?","i":0,"p":1},{"t":"Que presente simples deixaria {nome} muito feliz?","i":0,"p":1},{"t":"Que aplicativo {nome} abriria primeiro se pegasse o celular agora?","i":12,"p":1},{"t":"O que {nome} faria com mil reais que precisasse gastar hoje?","i":12,"p":1},{"t":"Qual é a opinião mais polêmica de {nome} sobre comida?","i":12,"p":1},{"t":"Que hobby {nome} começaria se tivesse tempo?","i":12,"p":1},{"t":"Que personagem de ficção é mais parecido com {nome}?","i":12,"p":1},{"t":"O que mais irrita {nome} numa viagem?","i":12,"p":1},{"t":"Se {nome} tivesse que dar uma palestra de 10 minutos sem preparar, falaria sobre o quê?","i":12,"p":1},{"t":"Que habilidade {nome} gostaria de aprender em um mês?","i":12,"p":1},{"t":"Que festa {nome} prefere: grande e barulhenta, ou poucos amigos em casa?","i":12,"p":1},{"t":"Se {nome} pudesse trocar de vida com alguém por uma semana, com quem seria?","i":12,"p":1},{"t":"Qual foi a melhor compra que {nome} já fez?","i":12,"p":1},{"t":"O que {nome} faz quando ninguém está olhando? (vale responder com humor)","i":12,"p":1},{"t":"Qual é o lugar mais bonito que {nome} já viu?","i":12,"p":1},{"t":"Que mentirinha educada {nome} mais conta?","i":12,"p":1},{"t":"Que conselho {nome} daria para quem tem 10 anos?","i":12,"p":1},{"t":"Qual é o maior desperdício de dinheiro, na opinião de {nome}?","i":12,"p":1},{"t":"Se {nome} pudesse tocar muito bem um instrumento, qual seria?","i":12,"p":1},{"t":"Que moda do passado {nome} traria de volta?","i":12,"p":1},{"t":"O que {nome} acha que vai mudar mais no mundo em 20 anos?","i":12,"p":1},{"t":"Que tipo de chefe {nome} seria: rígido, divertido, ausente ou protetor?","i":12,"p":1},{"t":"Qual é o prato que {nome} cozinha melhor (ou acha que cozinha)?","i":12,"p":1},{"t":"Que elogio {nome} mais gosta de receber?","i":12,"p":1},{"t":"Se {nome} ganhasse na loteria, qual seria a primeira coisa a mudar?","i":12,"p":1},{"t":"Que série ou livro {nome} recomenda para todo mundo?","i":12,"p":1},{"t":"Em que assunto {nome} não abre mão de ter razão?","i":12,"p":1},{"t":"Que decisão da vida {nome} tomaria diferente, se pudesse?","i":12,"p":2},{"t":"Do que {nome} mais se orgulha?","i":12,"p":2},{"t":"O que tira {nome} do sério de verdade?","i":12,"p":2},{"t":"Que pessoa mais influenciou o jeito de {nome} ser?","i":12,"p":2},{"t":"O que {nome} faz quando está triste?","i":12,"p":2},{"t":"Que sonho {nome} ainda não realizou?","i":12,"p":2},{"t":"Que lembrança de infância {nome} mais guarda?","i":12,"p":2},{"t":"Em que situação {nome} se sente mais à vontade?","i":12,"p":2},{"t":"Qual é o maior medo de verdade de {nome}?","i":12,"p":2},{"t":"O que {nome} gostaria que as pessoas soubessem sobre si?","i":12,"p":2},{"t":"Que gesto faz {nome} se sentir amado ou amada?","i":12,"p":2},{"t":"Qual foi o dia mais feliz da vida de {nome}?","i":12,"p":2},{"t":"Que qualidade {nome} mais admira nos outros?","i":12,"p":2},{"t":"Que conselho {nome} recebeu e nunca esqueceu?","i":12,"p":2},{"t":"Em que {nome} mudou mais nos últimos cinco anos?","i":12,"p":2},{"t":"O que {nome} gostaria de aprender com alguém desta mesa?","i":12,"p":2},{"t":"Qual foi a coisa mais corajosa que {nome} já fez?","i":12,"p":2},{"t":"Se {nome} pudesse resolver um problema do mundo, qual seria?","i":12,"p":2},{"t":"O que {nome} faria se soubesse que não ia falhar?","i":12,"p":2},{"t":"Qual é a maior saudade de {nome}?","i":12,"p":2},{"t":"Em que momento {nome} se sentiu mais livre?","i":12,"p":2},{"t":"O que {nome} acha que os outros entendem errado sobre seu jeito?","i":12,"p":2},{"t":"Que tradição de família {nome} quer manter para sempre?","i":12,"p":2},{"t":"Que pessoa {nome} gostaria de reencontrar?","i":12,"p":2},{"t":"Como {nome} gostaria de ser lembrado ou lembrada?","i":12,"p":2}],"degraus":[["Qual foi a melhor coisa da sua semana?","Que comida te leva direto para a infância?","Que lugar você visitaria amanhã, se pudesse?","O que você fazia nas férias quando era criança?","Que coisa pequena deixa seu dia melhor?","Que música você não cansa de ouvir?","Se tivesse uma tarde livre agora, o que faria?","Qual foi a última vez que você riu muito?","Que habilidade sua quase ninguém conhece?","Que apelido você já teve?","Qual foi o melhor presente que você já ganhou?","Que livro, filme ou série marcou você?","Qual é o seu jeito preferido de descansar?","Qual foi a viagem mais divertida que você fez?","O que você colecionava, ou gostaria de colecionar?","Qual é o seu cantinho preferido no mundo?","Que hábito seu você acha engraçado?","O que você queria ser quando crescesse?","Que cheiro traz uma lembrança boa?","Qual foi a última coisa nova que você experimentou?"],["O que você gostaria de ter mais tempo para fazer?","Quem foi uma pessoa importante na sua infância, além da família?","Em que você é melhor hoje do que era antes?","O que te deixa nervoso de verdade?","Conte uma vez em que você mudou de opinião sobre algo importante.","Que conselho você daria a si mesmo há dez anos?","O que faz você se sentir em casa?","Qual foi um momento difícil recente, e o que te ajudou?","Que coisa você faz que ninguém agradece, mas faz diferença?","Em que situação você fica calado, mesmo querendo falar?","O que você admira em alguém desta mesa?","Qual foi a maior bronca que você levou — e ela foi justa?","Que sonho você deixou de lado?","O que você aprendeu errando?","Quando você se sente mais você mesmo?","Que medo você já superou?","O que você gostaria que fosse diferente na sua rotina?","Que tipo de amigo você é?","O que você precisou aprender sozinho?","Que pergunta você gostaria que te fizessem mais vezes?"],["Que momento da sua vida você gostaria de reviver?","O que você ainda não perdoou — em alguém ou em si?","O que você tem mais medo de perder?","Quando foi a última vez que você chorou, e por quê?","O que você gostaria de dizer a alguém e nunca disse?","Em que você se sente sozinho?","Qual é a coisa mais importante que a vida te ensinou até agora?","O que você mais deseja para as pessoas desta mesa?","Que parte de você você esconde, e por quê?","Quando você se sentiu mais cuidado por alguém?","Que arrependimento ainda pesa?","O que dá sentido aos seus dias?","Que tipo de pessoa você está tentando se tornar?","Que perda mais mudou você?","O que você precisa ouvir hoje?","Em que momento você sentiu orgulho de alguém desta mesa?","O que os outros não sabem sobre como você se sente?","Se pudesse mudar uma coisa na história da sua família, o que seria?","O que você gostaria que dissessem sobre você quando não estiver mais aqui?","Que pedido você faria a alguém desta mesa?"]],"degrauFinal":"O que você leva desta conversa?","frases":["Você vai sair hoje?","Onde você colocou a chave?","Chegou uma carta para você.","O jantar está pronto.","Amanhã é segunda-feira.","Eu vi o que você fez.","Ele ligou de novo.","Está chovendo.","Acabou o café.","A gente precisa conversar.","Olha quem chegou.","Você cortou o cabelo.","Já são dez horas.","Ganhei um gato.","Vou viajar sozinho.","Me passa o sal.","O ônibus atrasou.","Abriram uma loja nova na esquina.","Era a última fatia.","Você lembrou.","Hoje tem prova.","Tem alguém na porta.","Esqueci.","Isso é para mim?","Vamos de carro.","A luz acabou.","Seu time jogou hoje.","Encontrei sua foto antiga.","Ainda bem que você veio.","Tudo bem."],"emocoesFacil":["alegria","tristeza","raiva","medo","surpresa","nojo","tédio","cansaço"],"emocoesDificil":["ironia","saudade","desconfiança","vergonha","ciúme","alívio","orgulho","timidez","empolgação contida","impaciência","culpa","ternura"],"figuras":[{"id":"F1","n":1,"t":"Um quadrado grande; no centro, um círculo pequeno."},{"id":"F2","n":1,"t":"Um triângulo com a ponta para cima; sobre a ponta, um círculo pequeno."},{"id":"F3","n":1,"t":"Três círculos do mesmo tamanho, lado a lado, se encostando."},{"id":"F4","n":1,"t":"Uma linha horizontal; sobre ela, no meio, um quadrado."},{"id":"F5","n":1,"t":"Um círculo grande cortado ao meio por uma linha vertical."},{"id":"F6","n":1,"t":"Dois quadrados, um sobre o outro; o de cima é menor."},{"id":"F7","n":1,"t":"Um retângulo deitado com um X ligando os quatro cantos."},{"id":"F8","n":1,"t":"Um triângulo de ponta para baixo dentro de um círculo."},{"id":"F9","n":1,"t":"Uma linha em forma de escada, com três degraus subindo para a direita."},{"id":"F10","n":1,"t":"Um círculo grande à esquerda e um pequeno à direita, ligados por uma linha reta."},{"id":"M1","n":2,"t":"Um quadrado; sobre ele, um triângulo da mesma largura; embaixo do quadrado, duas linhas verticais curtas."},{"id":"M2","n":2,"t":"Um círculo grande; dentro, dois círculos pequenos lado a lado na parte de cima e uma linha curva para cima na parte de baixo."},{"id":"M3","n":2,"t":"Três triângulos em fila; o do meio está de ponta para baixo."},{"id":"M4","n":2,"t":"Um retângulo em pé, dividido por três linhas horizontais em quatro partes iguais; na parte de cima, um ponto."},{"id":"M5","n":2,"t":"Um losango; em cada uma das quatro pontas, um círculo pequeno."},{"id":"M6","n":2,"t":"Uma linha em zigue-zague com quatro picos; acima do segundo pico, um círculo."},{"id":"M7","n":2,"t":"Dois quadrados iguais que se cruzam: o segundo está deslocado meio quadrado para a direita e meio para baixo."},{"id":"M8","n":2,"t":"Um semicírculo com a parte reta embaixo; logo abaixo, um retângulo fino deitado do mesmo comprimento."},{"id":"M9","n":2,"t":"Um círculo com oito linhas curtas saindo dele para fora, igualmente espaçadas."},{"id":"M10","n":2,"t":"Um triângulo grande; dentro, um quadrado pequeno apoiado no meio da base."},{"id":"M11","n":2,"t":"Uma espiral de três voltas, começando no centro."},{"id":"M12","n":2,"t":"Uma grade de 3 por 3 quadradinhos; o quadradinho do centro pintado."},{"id":"D1","n":3,"t":"Um hexágono; dentro, um círculo encostando nos lados; dentro do círculo, um triângulo de ponta para cima."},{"id":"D2","n":3,"t":"Quatro círculos pequenos nos cantos de um quadrado imaginário; cada um ligado ao canto oposto por uma linha."},{"id":"D3","n":3,"t":"Um retângulo deitado; apoiados sobre ele, três triângulos de alturas diferentes: pequeno, grande, médio (da esquerda para a direita)."},{"id":"D4","n":3,"t":"Duas linhas onduladas paralelas, na horizontal; entre elas, três pontos em diagonal subindo para a direita."},{"id":"D5","n":3,"t":"Um quadrado; dentro, outro quadrado girado, com os cantos tocando o meio dos lados do quadrado de fora."},{"id":"D6","n":3,"t":"Um círculo dividido em quatro partes por duas linhas que se cruzam; duas partes opostas pintadas."},{"id":"D7","n":3,"t":"Uma seta grossa apontando para a esquerda; acima dela, um quadrado pequeno; abaixo, um círculo pequeno."},{"id":"D8","n":3,"t":"Uma escada de cinco degraus subindo para a direita; no topo, uma linha vertical com um triângulo pequeno preso na ponta, virado para a direita."}],"contagem":[{"nome":"Olhos fechados","t":""},{"nome":"De costas","t":"em roda, todos virados para fora."},{"nome":"Alfabeto","t":"A, B, C… até a letra correspondente à meta."},{"nome":"De trás para frente","t":"começando da meta até 1."},{"nome":"Só pares","t":"2, 4, 6…"},{"nome":"Calendário","t":"dias da semana na primeira volta, meses na segunda."},{"nome":"Todos em pé","t":"quem diz um número se senta. Meta: todos sentados, cada um tendo falado uma vez."},{"nome":"Sussurro","t":"os números são ditos bem baixinho."},{"nome":"Palma no sete","t":"o 7 e seus múltiplos são trocados por uma palma."},{"nome":"Ninguém domina","t":"chegar à meta sem que ninguém tenha falado mais de três vezes."}],"enigmas":[{"id":"F1","nome":"O cofre do farol","idade":10,"intro":"Vocês estão presos no farol. A chave da porta está num cofre com código de quatro algarismos.","pistas":["Todos os algarismos do código estão entre 1 e 6.","Nenhum algarismo aparece duas vezes.","O primeiro algarismo é o dobro do último.","A soma dos quatro algarismos é 14.","O terceiro algarismo é o menor do código.","O código começa com o maior algarismo possível."],"conf":5,"resposta":"6413","explica":""},{"id":"F2","nome":"Quem está com a chave?","idade":9,"intro":"Ana, Bento, Clara e Davi estão sentados em quatro cadeiras em fila, numeradas de 1 a 4 da esquerda para a direita. Um deles tem a chave.","pistas":["A chave está com quem veste amarelo.","Ana está numa das pontas.","Davi está na cadeira 4.","Quem veste vermelho está na cadeira 4.","Clara veste verde e não está numa ponta.","Bento está logo à direita de quem veste azul."],"conf":-1,"resposta":"Bento","explica":"Ana 1 azul · Bento 2 amarelo · Clara 3 verde · Davi 4 vermelho"},{"id":"F3","nome":"A senha da ponte","idade":8,"intro":"Para baixar a ponte levadiça, é preciso dizer uma palavra de cinco letras.","pistas":["A primeira letra vem logo depois do O no alfabeto.","A segunda letra tem a forma de um círculo.","A terceira letra é a primeira de \"navio\".","A quarta letra é a primeira de \"tartaruga\".","A última letra é a vogal de \"pé\" e de \"mel\".","A palavra é algo que liga duas margens."],"conf":5,"resposta":"PONTE","explica":""},{"id":"F4","nome":"A hora do barco","idade":9,"intro":"O último barco sai da ilha hoje. Descubram a hora exata.","pistas":["O barco sai depois das 13h e antes das 18h.","A hora é um número par.","Os minutos são múltiplos de 15.","Os minutos não são zero.","Somando os dois algarismos da hora, dá 7.","Os minutos são mais que 20 e menos que 40."],"conf":-1,"resposta":"16h30","explica":""},{"id":"F5","nome":"A barraca do mapa","idade":9,"intro":"Quatro barracas em fila, numeradas de 1 a 4 da esquerda para a direita, cada uma de uma cor (laranja, branca, roxa, cinza) e com um animal (gato, cachorro, coelho, papagaio). O mapa está numa delas.","pistas":["O mapa está na barraca do cachorro.","A barraca laranja é a da ponta esquerda.","O gato está na barraca vizinha da laranja.","A barraca roxa fica entre a do gato e a cinza.","O papagaio está na barraca cinza.","O coelho não está na barraca laranja."],"conf":-1,"resposta":"barraca 1, laranja","explica":"1 laranja cachorro · 2 branca gato · 3 roxa coelho · 4 cinza papagaio"},{"id":"F6","nome":"As moedas do baú","idade":10,"intro":"O baú só abre se disserem quantas moedas há dentro.","pistas":["Há menos de 50 moedas.","Dividindo em 2 pilhas iguais, sobra 1.","Dividindo em 5 pilhas iguais, não sobra nenhuma.","O número tem dois algarismos.","A soma dos dois algarismos é par.","Dividindo em 3 pilhas iguais, sobram 2."],"conf":-1,"resposta":"35","explica":""}],"encomendas":[{"nome":"Torta de maçã","itens":["maçã","maçã","mel"]},{"nome":"Lanche do pescador","itens":["pão","peixe","queijo"]},{"nome":"Cesta de inverno","itens":["lã","lã","queijo"]},{"nome":"Café da manhã","itens":["pão","mel","queijo"]},{"nome":"Peixe com maçã","itens":["peixe","peixe","maçã"]},{"nome":"Presente da avó","itens":["lã","mel","maçã"]},{"nome":"Piquenique","itens":["pão","maçã","queijo"]},{"nome":"Festa do porto","itens":["peixe","pão","pão"]},{"nome":"Doce de mel","itens":["mel","mel","pão"]},{"nome":"Tábua de queijos","itens":["queijo","queijo","maçã"]},{"nome":"Bagagem de viagem","itens":["lã","peixe","pão"]},{"nome":"Feira completa","itens":["maçã","peixe","lã"]}],"reviravoltas":[{"nome":"Chuva na feira","t":"quem tiver lã pode trocar 1 lã por qualquer papelzinho do banco."},{"nome":"Fiscal","t":"cada um passa 1 papelzinho, à sua escolha, para quem está à sua direita."},{"nome":"Fartura","t":"cada um pega 1 papelzinho do banco, sem olhar."},{"nome":"Feira muda","t":"os próximos 2 minutos de negociação são só por gestos."},{"nome":"Pedido especial","t":"quem tiver queijo pode pedir 1 papelzinho a qualquer jogador; ele é obrigado a dar, mas escolhe qual."},{"nome":"Falta mel","t":"quem tiver 2 ou mais méis devolve 1 ao banco."},{"nome":"Mão aberta","t":"todos mostram sua mão (não a encomenda) por 10 segundos."},{"nome":"Fecha mais cedo","t":"o mercado fecha em 1 minuto."}],"eventos":[{"nome":"Cardume","t":"o estoque ganha 4 peixes."},{"nome":"Tempestade","t":"o estoque perde um terço (arredondando para baixo)."},{"nome":"Rede furada","t":"nesta rodada, Pegar dá só 2 peixes."},{"nome":"Maré boa","t":"nesta rodada, Cuidar dá 2 peixes."},{"nome":"Sem conversa","t":"nesta rodada não há os 2 minutos de conversa."},{"nome":"Barco estrangeiro","t":"um barco de fora leva 2 peixes do estoque."},{"nome":"Confissão","t":"depois da revelação, quem quiser diz o que escolheu — ou mente."},{"nome":"Promessa pública","t":"antes de escolher, cada um diz em voz alta o que vai fazer. Não precisa cumprir."},{"nome":"Seca","t":"o estoque não se reproduz nesta rodada."},{"nome":"Festa na ilha","t":"se todos cuidarem nesta rodada, cada um ganha 2 peixes extras."}],"temas":["uma viagem","uma comida estranha que provou","algo da escola","um machucado","um animal","um presente","um susto","uma vez que se perdeu","um talento escondido","a primeira tarefa de responsabilidade","alguém famoso que viu de perto","uma festa","algo que quebrou","um apelido","um medo","um prêmio","uma mudança de casa","um sonho estranho","algo que colecionou","um esporte","uma música","um castigo","uma travessura","uma amizade","um lugar diferente onde dormiu","um mal-entendido","uma vez que passou vergonha","algo que construiu","um aniversário","uma viagem de ônibus ou carro","um bicho que te assustou","uma comida que odeia","algo que aprendeu sozinho","um recorde pessoal","um objeto que guarda","uma vez que ajudou alguém","um dia de chuva","uma brincadeira","um filme que viu no cinema","um presente que deu"],"pares":[{"a":"praia","b":"piscina","n":1,"i":8},{"a":"gato","b":"cachorro","n":1,"i":8},{"a":"padaria","b":"mercado","n":1,"i":8},{"a":"café","b":"chá","n":1,"i":8},{"a":"garfo","b":"colher","n":1,"i":8},{"a":"bicicleta","b":"patinete","n":1,"i":8},{"a":"sol","b":"lua","n":1,"i":8},{"a":"avião","b":"helicóptero","n":1,"i":8},{"a":"sorvete","b":"picolé","n":1,"i":8},{"a":"cadeira","b":"banco","n":1,"i":8},{"a":"chuva","b":"neve","n":1,"i":8},{"a":"laranja","b":"tangerina","n":1,"i":8},{"a":"livro","b":"revista","n":1,"i":8},{"a":"escola","b":"faculdade","n":1,"i":8},{"a":"médico","b":"dentista","n":1,"i":8},{"a":"sapato","b":"tênis","n":1,"i":8},{"a":"maçã","b":"pera","n":1,"i":8},{"a":"sofá","b":"cama","n":1,"i":8},{"a":"pão","b":"bolo","n":1,"i":8},{"a":"rio","b":"lago","n":1,"i":8},{"a":"leão","b":"tigre","n":1,"i":8},{"a":"trem","b":"metrô","n":1,"i":8},{"a":"violão","b":"guitarra","n":1,"i":8},{"a":"futebol","b":"vôlei","n":1,"i":8},{"a":"pizza","b":"hambúrguer","n":1,"i":8},{"a":"travesseiro","b":"cobertor","n":1,"i":8},{"a":"carta","b":"e-mail","n":1,"i":8},{"a":"faca","b":"tesoura","n":1,"i":8},{"a":"castelo","b":"palácio","n":1,"i":8},{"a":"abelha","b":"vespa","n":1,"i":8},{"a":"girafa","b":"zebra","n":1,"i":8},{"a":"janela","b":"porta","n":1,"i":8},{"a":"sabonete","b":"xampu","n":1,"i":8},{"a":"avó","b":"tia","n":1,"i":8},{"a":"arroz","b":"macarrão","n":1,"i":8},{"a":"chapéu","b":"boné","n":1,"i":8},{"a":"montanha","b":"morro","n":1,"i":8},{"a":"fogão","b":"forno","n":1,"i":8},{"a":"relógio","b":"despertador","n":1,"i":8},{"a":"palhaço","b":"mágico","n":1,"i":8},{"a":"circo","b":"teatro","n":2,"i":10},{"a":"museu","b":"biblioteca","n":2,"i":10},{"a":"aniversário","b":"casamento","n":2,"i":10},{"a":"piquenique","b":"churrasco","n":2,"i":10},{"a":"fantasma","b":"zumbi","n":2,"i":10},{"a":"pirata","b":"marinheiro","n":2,"i":10},{"a":"deserto","b":"savana","n":2,"i":10},{"a":"hospital","b":"farmácia","n":2,"i":10},{"a":"bombeiro","b":"policial","n":2,"i":10},{"a":"dragão","b":"dinossauro","n":2,"i":10},{"a":"acampamento","b":"hotel","n":2,"i":10},{"a":"feira","b":"shopping","n":2,"i":10},{"a":"ônibus","b":"van","n":2,"i":10},{"a":"jornal","b":"rádio","n":2,"i":10},{"a":"carnaval","b":"festa junina","n":2,"i":10},{"a":"cozinheiro","b":"garçom","n":2,"i":10},{"a":"estádio","b":"ginásio","n":2,"i":10},{"a":"sereia","b":"fada","n":2,"i":10},{"a":"foguete","b":"satélite","n":2,"i":10},{"a":"ponte","b":"túnel","n":2,"i":10},{"a":"baralho","b":"xadrez","n":2,"i":10},{"a":"parque","b":"praça","n":2,"i":10},{"a":"fotografia","b":"pintura","n":2,"i":10},{"a":"aeroporto","b":"rodoviária","n":2,"i":10},{"a":"geladeira","b":"freezer","n":2,"i":10},{"a":"saudade","b":"nostalgia","n":3,"i":12},{"a":"sonho","b":"pesadelo","n":3,"i":12},{"a":"segredo","b":"mentira","n":3,"i":12},{"a":"promessa","b":"contrato","n":3,"i":12},{"a":"vizinho","b":"colega","n":3,"i":12},{"a":"coragem","b":"teimosia","n":3,"i":12},{"a":"viagem","b":"mudança","n":3,"i":12},{"a":"ciúme","b":"inveja","n":3,"i":12},{"a":"eleição","b":"sorteio","n":3,"i":12},{"a":"conselho","b":"ordem","n":3,"i":12},{"a":"silêncio","b":"pausa","n":3,"i":12},{"a":"rotina","b":"hábito","n":3,"i":12},{"a":"herói","b":"ídolo","n":3,"i":12},{"a":"presente","b":"lembrança","n":3,"i":12},{"a":"escolha","b":"destino","n":3,"i":12}],"teses":["Cachorros deveriam votar.","Segunda-feira deveria ser feriado e domingo, dia de trabalho.","Toda casa deveria ter um escorregador no lugar da escada.","A sobremesa deveria vir antes do almoço.","Crianças deveriam governar o país um mês por ano.","Pijama deveria ser roupa oficial de trabalho.","Todo mundo deveria escolher um novo nome aos 18 anos.","Pizza com fruta é a melhor pizza.","Os gatos já governam o mundo, e isso é bom.","Deveria ser proibido acordar antes das 10h.","Toda escola deveria ter aula de cochilo.","Chuva é melhor que sol.","Os dinossauros deveriam ser trazidos de volta.","Toda família deveria ter um hino.","Os adultos deveriam ter hora de dormir.","Ninguém deveria ter mais de dez pares de sapato.","Celulares deveriam desligar sozinhos às 21h.","O mundo seria melhor se todos falassem rimando.","Toda cidade deveria ter um dia por semana sem carros.","Feijão é sobremesa.","Morar na Lua seria melhor que morar na praia.","A lição de casa deveria ser feita pelos pais.","Todo mundo deveria ser obrigado a dançar uma vez por dia.","Os avós deveriam ter a última palavra em todas as decisões da família.","Animais de estimação deveriam ter direito a férias.","O inverno deveria durar o ano todo.","Toda reunião deveria ser feita em pé.","Mentir em jogos de tabuleiro deveria ser obrigatório.","Ninguém deveria saber a própria idade.","Robôs deveriam fazer todas as tarefas de casa.","Os gols de futebol deveriam ter o dobro do tamanho.","Todas as casas deveriam ser redondas.","Comer com as mãos deveria ser obrigatório.","Assobiar deveria ser matéria na escola.","Todo mundo deveria passar um ano sem internet aos 15 anos.","Viajar no tempo deveria ser proibido, mesmo se fosse possível.","O melhor dia da semana é quarta-feira.","Toda refeição deveria ter batata.","Deveria existir um Ministério da Diversão.","Os filhos deveriam escolher os nomes dos pais."],"conhece":["Em que cidade {nome} nasceu?","Qual é a comida preferida de {nome}?","Qual foi o primeiro bicho de estimação de {nome}? (ou \"nunca teve\")","Qual é a cor preferida de {nome}?","Que número {nome} calça?","Para que time {nome} torce? (ou \"nenhum\")","A que horas {nome} costuma acordar num dia de semana?","Que bebida {nome} mais pede?","Como se chamava o melhor amigo de infância de {nome}?","Qual foi a primeira escola de {nome}?","Em que mês é o aniversário de {nome}?","Qual é o filme preferido de {nome}?","Qual é o maior medo de {nome}?","Que instrumento {nome} toca, ou gostaria de tocar?","Que tempero {nome} não suporta?","Para onde foi a primeira viagem de avião de {nome}? (ou \"nunca\")","Quantos irmãos {nome} tem?","Qual é o cantor ou banda preferida de {nome}?","Qual era a matéria preferida de {nome} na escola?","Que apelido {nome} tinha na infância?","Qual é o doce preferido de {nome}?","Qual é a estação do ano preferida de {nome}?","Que lugar {nome} mais quer conhecer?","Qual é a primeira coisa que {nome} faz ao acordar?","Que fruta {nome} mais come?","Qual era o desenho ou programa preferido de {nome} na infância?","Com quantos anos {nome} aprendeu a andar de bicicleta?","Que prato {nome} prepara melhor?","Que esporte {nome} já praticou?","Qual é o livro preferido de {nome}?","Qual foi a viagem mais longa de {nome}?","{nome} dorme de meia ou sem meia?","Que animal {nome} acha mais bonito?","Que música {nome} ouve para se animar?","Qual foi o primeiro trabalho, ou primeira responsabilidade, de {nome}?","Qual é o sabor de sorvete preferido de {nome}?","O que {nome} pede na padaria?","Que superstição {nome} tem?","Que expressão {nome} mais repete?","De que lado da cama {nome} dorme?","Qual é o lugar preferido de {nome} na casa?","Qual foi o último filme que {nome} viu?","O que {nome} bebe de manhã?","Qual é o personagem preferido de {nome}?","Que roupa {nome} mais usa?","Qual foi o pior presente que {nome} já ganhou?","Do que {nome} tinha medo quando era criança?","Que comida {nome} não come de jeito nenhum?","Qual foi o melhor aniversário de {nome}?","Que mania {nome} tem na hora de comer?"]}};
+/*DADOS-FIM*/
+</script>
+<script>
+/* =====================================================================
+   VARANDA — jogos para jogar juntos. HTML único; dados só no aparelho.
+   Fichas e bancos vêm de conteudo-jogos.md (gerar-dados.py).
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = fEsc;
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+function hashStr(s){ let h=1779033703^s.length; for(let i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),3432918353); h=h<<13|h>>>19; } return h>>>0; }
+function rng(seed){ let a=seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const R = Math.random;
+function emb(a, r=R){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function um(a, r=R){ return a[Math.floor(r()*a.length)]; }
+function hoje(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dataLonga(){ return new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}); }
+function toast(msg){ let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast"; document.body.appendChild(el); }
+  el.textContent=msg; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",2400); }
+function baixar(nome, txt){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"})); a.download=nome; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+
+/* ================= ESTADO ================= */
+const KEY = "varanda-v1";
+const VAZIO = () => ({mesa:[], aj:{tema:"auto", letra:"normal", auto:false, vel:1, som:true, tempo:60},
+  noite:{data:"", seed:0, feitos:[], vezes:{}}, recordes:{}, hist:[], boas:false});
+let S;
+try{ S = Object.assign(VAZIO(), JSON.parse(localStorage.getItem(KEY)||"{}")); S.aj = Object.assign(VAZIO().aj, S.aj); }catch(e){ S = VAZIO(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function noiteDeHoje(){ if(S.noite.data!==hoje()){ S.noite={data:hoje(), seed:0, feitos:[], vezes:{}}; save(); } return S.noite; }
+
+const FICHAS = DADOS.fichas, B = DADOS.bancos;
+const FICHA = Object.fromEntries(FICHAS.map(f=>[f.id,f]));
+const NAIPES = {conhecer:"Conhecer", expressar:"Expressar", cooperar:"Cooperar", negociar:"Negociar", desconfiar:"Desconfiar", disputar:"Disputar", pensar:"Pensar"};
+const TENSOS = ["desconfiar","negociar","disputar"];
+const ICO = {
+  conhecer:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 5.5h11v7h-6l-3.5 3v-3h-1.5z"/><path d="M14.5 9h6v7h-1.5v3l-3.5-3h-4v-3.5"/></g>',
+  expressar:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 14.5c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/></g><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>',
+  cooperar:'<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></g>',
+  negociar:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></g>',
+  desconfiar:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></g><circle cx="10.5" cy="10.5" r="2" fill="currentColor"/>',
+  disputar:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></g>',
+  pensar:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="6.5" r="2.8"/><path d="M9.5 10.5h5l1 6h-7zM7 20.5h10l-1-4H8z"/></g>',
+  ritual:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l3 6-3 3-3-3zM12 21l3-6-3-3-3 3zM3 12l6-3 3 3-3 3zM21 12l-6-3-3 3 3 3z"/></g>'
+};
+
+/* ================= MESA ================= */
+const FAIXAS = [["c","Criança","até 11"],["j","Jovem","12 a 17"],["a","Adulto","18+"]];
+const IDADE = {c:9, j:12, a:99};
+let NOVAFAIXA = "a";
+function presentes(){ return S.mesa.filter(p=>p.hoje); }
+function faixaDe(nome){ const p=S.mesa.find(x=>x.nome===nome); return p?p.faixa:"a"; }
+function idadeMin(nomes){ return nomes.length ? Math.min(...nomes.map(n=>IDADE[faixaDe(n)])) : 99; }
+/* equilíbrio de vozes: quem foi chamado menos vezes hoje tem a vez */
+function sortearVez(lista){
+  const v=noiteDeHoje().vezes, menor=Math.min(...lista.map(n=>v[n]||0));
+  const nome=um(lista.filter(n=>(v[n]||0)===menor)); v[nome]=(v[nome]||0)+1; save(); return nome;
+}
+
+/* ================= VOZ E SINAIS ================= */
+function vozPt(){ const vs=speechSynthesis.getVoices(); return vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang)); }
+function falar(t){
+  if(!("speechSynthesis" in window) || !t) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(String(t).replace(/[“”"*]/g,"")); u.lang="pt-BR"; const v=vozPt(); if(v) u.voice=v; u.rate=S.aj.vel||1;
+  speechSynthesis.speak(u);
+}
+function calar(){ try{ speechSynthesis.cancel(); }catch(e){} }
+let ctxAudio=null;
+function sino(){
+  if(!S.aj.som) return;
+  try{ ctxAudio = ctxAudio || new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctxAudio.createOscillator(), g=ctxAudio.createGain(), t=ctxAudio.currentTime;
+    o.type="sine"; o.frequency.value=660; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+1.8); o.connect(g).connect(ctxAudio.destination); o.start(t); o.stop(t+1.9);
+  }catch(e){}
+  try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}
+}
+let WL=null;
+async function acordado(on){ try{ if(on && "wakeLock" in navigator) WL=await navigator.wakeLock.request("screen"); else if(!on && WL){ WL.release(); WL=null; } }catch(e){} }
+
+/* ================= NAVEGAÇÃO ================= */
+let ABA="noite";
+const ABAS=[["noite","Noite"],["jogos","Jogos"],["mesa","Mesa"]];
+function aplicarAjustes(){
+  if(S.aj.tema==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme=S.aj.tema;
+  document.body.classList.toggle("grande", S.aj.letra==="grande");
+}
+function topoHTML(){
+  return `<div class="f-cab"><h1>Varanda</h1><p>Jogos para a família e os amigos</p>
+    <button class="f-cfg" aria-label="Ajustes" title="Ajustes"${ABA==="ajustes"?' aria-current="page"':""} onclick="irAba('ajustes')">⚙</button></div>
+    <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${ABA===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+}
+function render(){
+  aplicarAjustes();
+  $("#topo").innerHTML=topoHTML();
+  $("#main").innerHTML=({noite:telaNoite, jogos:telaJogos, mesa:telaMesa, ajustes:telaAjustes})[ABA]();
+}
+function irAba(k){ ABA=k; render(); window.scrollTo(0,0); }
+
+/* ================= CARTAS E FICHAS ================= */
+function cartaJogo(f, extra={}){
+  return fCarta(Object.assign({c:`var(--n-${f.naipe})`, icone:ICO[f.naipe], naipe:NAIPES[f.naipe], num:f.num, titulo:f.nome,
+    sub:f.pessoas.replace(/ pessoas?/,"").replace(/^2( ou|$)/,"dupla$1"), meta:f.tempo, passo:f.material?f.material.replace(/^precisa de /,"com "):"",
+    feita:noiteDeHoje().feitos.includes(f.id), acao:`fichaJogo('${f.id}')`}, extra));
+}
+function fichaJogo(id){
+  const f=FICHA[id], n=presentes().length;
+  let aviso="";
+  if(n && n<f.min) aviso=`<div class="ff-nota"><b>Atenção</b>Este jogo pede pelo menos ${f.min} pessoas; na mesa há ${n}.</div>`;
+  else if(n && idadeMin(presentes().map(p=>p.nome))<f.idade) aviso=`<div class="ff-nota"><b>Atenção</b>Indicado a partir de ${f.idade} anos, e há gente mais nova na mesa.</div>`;
+  const corpo = aviso + (f.app?`<div class="ff-nota"><b>O app</b>${md(f.app)}</div>`:"")
+    + (f.materialTexto?`<div class="ff-nota"><b>Material</b>${md(f.materialTexto)}</div>`:"")
+    + `<p class="etq">Como jogar</p><ol>${f.passos.map(p=>`<li>${md(p)}</li>`).join("")}</ol>`
+    + (f.pontos?`<p><b>Pontos:</b> ${md(f.pontos)}</p>`:"")
+    + (f.variacoes.length?`<p class="etq">Variações</p><ul>${f.variacoes.map(v=>`<li>${md(v)}</li>`).join("")}</ul>`:"")
+    + `<details><summary>Por trás do jogo</summary><p>${md(f.portras)}</p></details>`;
+  fFicha({c:`var(--n-${f.naipe})`, icone:ICO[f.naipe], kicker:NAIPES[f.naipe]+" · "+f.num, titulo:f.nome,
+    info:[{t:f.pessoas,on:true},{t:"a partir de "+f.idade+" anos"},{t:f.tempo},...(f.material?[{t:f.material}]:[])],
+    corpo, classeFechar:"bt sec", botoes:`<button class="bt" onclick="fFechar();abrirJogo('${f.id}')">Jogar</button>`});
+}
+function ritual(id){ return DADOS.rituais.find(r=>r.id===id); }
+function fichaRitual(id){
+  const r=ritual(id);
+  fFicha({c:"var(--n-ritual)", icone:ICO.ritual, kicker:"Ritual da noite", titulo:r.nome.replace(/^.*— /,"").replace(/"/g,""),
+    info:[{t:r.quando,on:true}], corpo:`<p>${md(r.texto)}</p>`, classeFechar:"bt sec",
+    botoes: id==="fechamento"?`<button class="bt" onclick="fFechar();abrirRitual()">Começar</button>`:""});
+}
+function fichaRituais(){
+  fFicha({c:"var(--n-ritual)", icone:ICO.ritual, kicker:"Varanda", titulo:"Rituais da noite",
+    corpo:DADOS.rituais.map(r=>`<div class="ff-nota"><b>${esc(r.nome)}</b><i>${esc(r.quando)}</i><br>${md(r.texto)}</div>`).join(""), classeFechar:"bt sec"});
+}
+function fichaComoUsar(){
+  fFicha({c:"var(--terra)", icone:ICO.ritual, kicker:"Varanda", titulo:"Como usar",
+    corpo:`<p>A Varanda não é o lugar da conversa: é quem dá as cartas. O celular fica na mesa ou passa de mão em mão, e as pessoas jogam umas com as outras.</p>
+    <p><b>Mesa.</b> Cadastre quem joga e marque quem está hoje. A faixa de idade serve para escolher jogos e perguntas que cabem em todos. Quando o app sorteia quem fala, dá a vez a quem foi chamado menos.</p>
+    <p><b>Noite.</b> Diga quanto tempo vocês têm e o app monta a sequência: um jogo para aquecer, um ou mais para aprofundar e o fechamento com o Elogio certeiro.</p>
+    <p><b>Jogos.</b> Os 17 jogos em sete naipes. Toque numa carta para ver como se joga e começar.</p>
+    <p><b>Segredos.</b> Quando aparecer “Passe o celular para…”, só essa pessoa olha. Ela toca para ver e depois esconde de novo.</p>
+    <p><b>Materiais.</b> Alguns jogos pedem coisas simples: papel e lápis, papeizinhos, palitos ou feijões.</p>
+    <p><b>Voz.</b> O botão 🔊 lê em voz alta as perguntas e os avisos públicos (nunca os segredos). Em ⚙ dá para ligar a leitura automática, boa para o carro.</p>
+    <p>Tudo fica guardado só neste aparelho. Nada é enviado a ninguém.</p>`, classeFechar:"bt sec"});
+}
+
+/* ================= NOITE ================= */
+const AQUECER=["mesma_frase_outro_tom","contagem_em_silencio","palavra_irma","dois_fatos_e_uma_invencao","desenhe_o_que_eu_digo"];
+function cabe(f,n,idade){ return f.idade<=idade && n>=f.min && (n<=f.max || f.naipe==="pensar"); }
+function tiragem(){
+  const pres=presentes().map(p=>p.nome), n=pres.length, idade=idadeMin(pres), nt=S.aj.tempo<=30?1:S.aj.tempo>=90?3:2, no=noiteDeHoje();
+  const r=rng(hashStr(hoje()+"|"+no.seed+"|"+n+"|"+idade+"|"+S.aj.tempo));
+  const ok=FICHAS.filter(f=>cabe(f,n,idade));
+  const aq=emb(ok.filter(f=>AQUECER.includes(f.id)),r)[0]||null;
+  const resto=emb(ok.filter(f=>f!==aq),r), fundo=[];
+  while(fundo.length<nt && resto.length){
+    const ult=fundo.length?fundo[fundo.length-1].naipe:(aq&&aq.naipe);
+    let i=resto.findIndex(f=>f.naipe!==ult && !fundo.some(g=>g.naipe===f.naipe));
+    if(i<0) i=resto.findIndex(f=>f.naipe!==ult); if(i<0) i=0;
+    fundo.push(resto.splice(i,1)[0]);
+  }
+  return {aq, fundo};
+}
+function telaNoite(){
+  const pres=presentes(), t=S.aj.tempo;
+  let h=`<div class="f-dia"><h2>Noite de hoje</h2><span>${esc(dataLonga())}</span></div>
+    <div class="chips">${[[30,"meia hora"],[60,"uma hora"],[90,"a noite toda"]].map(([k,n])=>`<button class="chip ${t===k?"on":""}" onclick="S.aj.tempo=${k};save();render()">${n}</button>`).join("")}</div>`;
+  if(pres.length<2) return h+`<div class="cartao"><b>Quem está na mesa?</b><p class="disc">Para montar a noite, cadastre pelo menos duas pessoas e marque quem está hoje.</p><button class="bt" onclick="irAba('mesa')">Montar a mesa</button></div>`;
+  const {aq,fundo}=tiragem();
+  h+=`<p class="disc" style="margin:-4px 2px 12px">${pres.length} na mesa: ${pres.map(p=>esc(p.nome)).join(", ")} · <button class="lnk" onclick="irAba('mesa')">mudar</button></p><div class="f-mao">`;
+  if(aq) h+=cartaJogo(aq,{rotulo:"Aquecer"});
+  fundo.forEach((f,i)=>{ h+=cartaJogo(f,{rotulo:i?"E depois":"Aprofundar"}); });
+  h+=fCarta({c:"var(--n-ritual)", icone:ICO.ritual, naipe:"Ritual", titulo:"Elogio certeiro", sub:"para fechar", passo:"Algo específico que alguém fez hoje e você admirou.", acao:"fichaRitual('fechamento')", rotulo:"Fechar"});
+  h+=`</div><button class="bt sec" onclick="noiteDeHoje().seed++;save();render()">Outra tiragem</button>
+    <p class="disc" style="margin-top:16px">Depois de um jogo de desconfiança, negociação ou disputa, o app lembra o ritual “Desfazer o papel”. Os rituais estão em ⚙.</p>`;
+  return h;
+}
+
+/* ================= JOGOS ================= */
+function telaJogos(){
+  return Object.keys(NAIPES).map(k=>{ const fs=FICHAS.filter(f=>f.naipe===k);
+    return `<p class="f-rot" style="color:var(--n-${k})">${NAIPES[k]} · ${fs.length}</p><div class="f-mao">${fs.map(f=>cartaJogo(f)).join("")}</div>`; }).join("")
+    + `<p class="disc">Toque numa carta para ver como se joga.</p>`;
+}
+
+/* ================= MESA (tela) ================= */
+function telaMesa(){
+  const pres=presentes();
+  return `<div class="f-dia"><h2>Mesa</h2><span>${pres.length} hoje · ${S.mesa.length} no total</span></div>
+   <div class="cartao">${S.mesa.length?S.mesa.map((p,i)=>`<div class="pessoa ${p.hoje?"":"fora"}">
+      <input type="checkbox" ${p.hoje?"checked":""} aria-label="${esc(p.nome)} está hoje" onchange="S.mesa[${i}].hoje=this.checked;save();render()">
+      <span class="nm">${esc(p.nome)}</span>
+      <span class="mini-chips">${FAIXAS.map(([k,n])=>`<button class="${p.faixa===k?"on":""}" title="${n}" onclick="S.mesa[${i}].faixa='${k}';save();render()">${n[0]}</button>`).join("")}</span>
+      <button class="x" aria-label="Tirar ${esc(p.nome)}" onclick="tirarPessoa(${i})">✕</button></div>`).join("")
+     :`<p class="disc" style="margin:0">Ninguém ainda. Comece por você.</p>`}
+     ${S.mesa.length>1?`<div style="margin-top:8px"><button class="lnk" onclick="S.mesa.forEach(p=>p.hoje=true);save();render()">todos hoje</button> · <button class="lnk" onclick="S.mesa.forEach(p=>p.hoje=false);save();render()">ninguém</button></div>`:""}</div>
+   <div class="cartao"><label for="novo">Nova pessoa</label><input type="text" id="novo" placeholder="Nome ou apelido" maxlength="24" onkeydown="if(event.key==='Enter')addPessoa()">
+     <div class="chips">${FAIXAS.map(([k,n,d])=>`<button class="chip chip-fx ${NOVAFAIXA===k?"on":""}" data-k="${k}" onclick="escolherFaixa('${k}')">${n} <small>(${d})</small></button>`).join("")}</div>
+     <button class="bt" onclick="addPessoa()">Adicionar</button></div>
+   <p class="disc">C = criança, J = jovem, A = adulto. A faixa ajuda a escolher jogos e perguntas que cabem em todos. Os nomes ficam só neste aparelho.</p>`;
+}
+function escolherFaixa(k){ NOVAFAIXA=k; document.querySelectorAll(".chip-fx").forEach(b=>b.classList.toggle("on",b.dataset.k===k)); }
+function addPessoa(){
+  const el=$("#novo"), nome=(el.value||"").trim();
+  if(!nome) return el.focus();
+  if(S.mesa.some(p=>p.nome.toLowerCase()===nome.toLowerCase())) return toast("Já tem alguém com esse nome.");
+  S.mesa.push({id:Date.now().toString(36), nome, faixa:NOVAFAIXA, hoje:true}); save(); render(); $("#novo").focus();
+}
+function tirarPessoa(i){ if(confirm("Tirar "+S.mesa[i].nome+" da mesa?")){ S.mesa.splice(i,1); save(); render(); } }
+
+/* ================= AJUSTES ================= */
+function telaAjustes(){
+  const a=S.aj;
+  return `<h1 class="tit">Ajustes</h1>
+   <div class="cartao link" onclick="fichaComoUsar()"><b>Como usar</b><span>›</span></div>
+   <div class="cartao link" onclick="fichaRituais()"><b>Rituais da noite</b><span>›</span></div>
+   <div class="cartao"><label>Voz</label>
+    <label class="marca"><input type="checkbox" ${a.auto?"checked":""} onchange="S.aj.auto=this.checked;save()"> Ler em voz alta automaticamente as perguntas e avisos (bom para o carro). Os segredos nunca são lidos.</label>
+    <div class="chips">${[[0.85,"Devagar"],[1,"Normal"],[1.15,"Rápida"]].map(([k,n])=>`<button class="chip ${a.vel===k?"on":""}" onclick="S.aj.vel=${k};save();render()">${n}</button>`).join("")}<button class="chip" onclick="falar('Boa noite! Vamos jogar na varanda.')">🔊 Testar</button></div>
+    <label class="marca"><input type="checkbox" ${a.som?"checked":""} onchange="S.aj.som=this.checked;save()"> Sinal sonoro e vibração quando o tempo acaba</label>
+    <label>Letra</label><div class="chips">${[["normal","Normal"],["grande","Grande"]].map(([k,n])=>`<button class="chip ${a.letra===k?"on":""}" onclick="S.aj.letra='${k}';save();render()">${n}</button>`).join("")}</div>
+    <label>Aparência</label><div class="chips">${[["auto","Automática"],["light","Clara"],["dark","Escura"]].map(([k,n])=>`<button class="chip ${a.tema===k?"on":""}" onclick="S.aj.tema='${k}';save();render()">${n}</button>`).join("")}</div></div>
+   <div class="cartao"><label>Instalar no celular</label><p class="disc" style="margin:0">Android: menu ⋮ do navegador → “Instalar app” ou “Adicionar à tela inicial”. iPhone: botão Compartilhar → “Adicionar à Tela de Início”. Depois de instalada, a Varanda funciona sem internet.</p></div>
+   <div class="cartao"><button class="bt sec" onclick="baixar('varanda-'+hoje()+'.json',JSON.stringify(S,null,1))">Exportar tudo</button><button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+    <div style="margin-top:14px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
+   <p class="disc">Varanda · versão de teste · ${FICHAS.length} jogos. Tudo fica guardado só neste aparelho.</p>`;
+}
+function importar(inp){ const f=inp.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!confirm("Substituir os dados deste aparelho pelos do arquivo?")) return; S=Object.assign(VAZIO(),o); save(); render(); toast("Importado."); }catch(e){ toast("Arquivo inválido."); } };
+  r.readAsText(f); }
+function apagarTudo(){ if(confirm("Apagar a mesa, os recordes e os ajustes da Varanda neste aparelho?") && confirm("Isso não pode ser desfeito. Apagar?")){ S=VAZIO(); S.boas=true; save(); render(); } }
+
+/* =====================================================================
+   MOTOR DOS JOGOS
+   G = partida atual. Cada jogo em IMPL tem ini(G) e tela(G); as ações mudam G e chamam rj().
+   ===================================================================== */
+let G=null;
+const IMPL={};
+const bt = (txt, code, cls="") => `<button class="bt grande ${cls}" onclick="${code}">${esc(txt)}</button>`;
+const btSec = (txt, code) => bt(txt, code, "sec");
+const vez = (rot, nome) => `<div class="vez"><small>${esc(rot)}</small><b>${esc(nome)}</b></div>`;
+function ir(p){ G.p=p; rj(); }
+function pt(nome, d){ G.pts[nome]=(G.pts[nome]||0)+d; }
+function semRep(chave, lista){
+  const u=G.usados[chave]=G.usados[chave]||[];
+  if(u.length>=lista.length) u.length=0;
+  const livres=lista.map((_,i)=>i).filter(i=>!u.includes(i)), i=um(livres); u.push(i); return lista[i];
+}
+function marcar(lista){ return `<div class="chips">${lista.map((n,i)=>`<button class="chip ${G.marc[i]?"on":""}" onclick="G.marc[${i}]=G.marc[${i}]?0:1;rj()">${esc(n)}</button>`).join("")}</div>`; }
+function lista(nomes){ return nomes.map(esc).join(", "); }
+
+function abrirJogo(id){
+  const f=FICHA[id], pres=presentes().map(p=>p.nome);
+  if(!pres.length){ toast("Primeiro, diga quem está na mesa."); irAba("mesa"); return; }
+  if(pres.length<f.min && !confirm(`${f.nome} pede pelo menos ${f.min} pessoas, e na mesa há ${pres.length}. Abrir mesmo assim?`)) return;
+  G={id, f, jog:pres, pts:{}, usados:{}, p:"", sec:null, fala:"", falado:""};
+  $("#jogo").classList.add("on"); document.body.style.overflow="hidden"; acordado(true);
+  if(IMPL[id].times && pres.length>(IMPL[id].timesSe||1)){ prepararTimes(); G.p="times"; }
+  else if(pres.length>f.max){ G.sel=pres.map((_,i)=>i<f.max); G.p="escolher"; }
+  else comecar();
+  rj();
+}
+function comecar(){ if(TENSOS.includes(G.f.naipe)) G.p="abertura"; else { G.p=""; IMPL[G.id].ini(G); } }
+function rj(){
+  if(!G) return;
+  const f=G.f, temPts=!/^nenhum/i.test(f.pontos||"");
+  let corpo;
+  if(G.sec) corpo=telaSegredo();
+  else if(G.p==="escolher") corpo=telaEscolher();
+  else if(G.p==="times") corpo=telaTimes();
+  else if(G.p==="abertura") corpo=`<p class="etq">Antes de começar</p><p class="q">Vestir o personagem</p><p>${md(ritual("abertura").texto)}</p>${bt("Combinado","G.p='';IMPL[G.id].ini(G);rj()")}`;
+  else if(G.p==="saida") corpo=telaSaida();
+  else corpo=IMPL[G.id].tela(G);
+  $("#jogo").innerHTML=`<div class="jg"><div class="jg-top" style="--c:var(--n-${f.naipe})">
+    <button onclick="sairJogo()" aria-label="Encerrar o jogo">✕</button>
+    <div class="jg-tit"><small>${esc(NAIPES[f.naipe]||"Ritual")}</small><b>${esc(f.nome)}</b></div>
+    ${G.sec?"":`<button onclick="falar(G.fala)" aria-label="Ler em voz alta">🔊</button>`}
+    ${temPts&&!G.sec?`<button onclick="verPlacar()">Placar</button>`:""}</div>${corpo}</div>`;
+  if(!G.sec && S.aj.auto && G.fala && G.fala!==G.falado){ G.falado=G.fala; falar(G.fala); }
+  tick();
+}
+function sairJogo(fim){
+  if(!G) return;
+  if(!fim && G.p!=="saida" && !confirm("Encerrar este jogo?")) return;
+  pararCron(); G.sec=null;
+  if(TENSOS.includes(G.f.naipe) && G.p!=="saida"){ G.p="saida"; rj(); return; }
+  fecharJogo();
+}
+function fecharJogo(){
+  const no=noiteDeHoje();
+  if(G.id!=="ritual"){ if(!no.feitos.includes(G.id)) no.feitos.push(G.id); S.hist.push({d:hoje(), j:G.id}); if(S.hist.length>300) S.hist=S.hist.slice(-300); }
+  save(); pararCron(); calar(); acordado(false);
+  $("#jogo").classList.remove("on"); $("#jogo").innerHTML=""; document.body.style.overflow=""; G=null; render();
+}
+function placarOrdem(){ return Object.entries(G.pts).sort((a,b)=>b[1]-a[1]); }
+function placarHTML(edit){
+  const L=placarOrdem();
+  if(!L.length) return `<p class="disc">Ninguém marcou pontos ainda.</p>`;
+  return `<ul class="placar">${L.map(([n,v],i)=>`<li><span>${esc(n)}</span>${edit?`<button onclick="placarAj(${i},-1)">−</button>`:""}<b>${v}</b>${edit?`<button onclick="placarAj(${i},1)">+</button>`:""}</li>`).join("")}</ul>`;
+}
+function verPlacar(){
+  fFicha({c:`var(--n-${G.f.naipe})`, icone:ICO[G.f.naipe], kicker:G.f.nome, titulo:"Placar",
+    corpo:placarHTML(true)+`<p class="disc">Use − e + para corrigir.</p>`, classeFechar:"bt sec"});
+}
+function placarAj(i,d){ pt(placarOrdem()[i][0],d); verPlacar(); }
+function telaSaida(){
+  return `<p class="etq">Fim de jogo</p>${Object.keys(G.pts).length?`<div class="caixa"><h3>Placar</h3>${placarHTML(false)}</div>`:""}
+    <p class="q">Desfazer o papel</p><p>${md(ritual("desfazer_o_papel").texto)}</p>${bt("Terminar","fecharJogo()")}`;
+}
+function telaEscolher(){
+  const n=G.sel.filter(Boolean).length, f=G.f;
+  return `<p class="q">Quem joga?</p><p class="disc">${esc(f.nome)} é para ${esc(f.pessoas)}. Escolha ${f.min===f.max?f.min:`de ${f.min} a ${f.max}`}.</p>
+    <div class="chips">${G.jog.map((p,i)=>`<button class="chip ${G.sel[i]?"on":""}" onclick="G.sel[${i}]=!G.sel[${i}];rj()">${esc(p)}</button>`).join("")}</div>
+    <button class="bt grande" ${n<f.min||n>f.max?"disabled":""} onclick="G.jog=G.jog.filter((_,i)=>G.sel[i]);comecar();rj()">Começar com ${n}</button>`;
+}
+/* times: G.tA, G.tB */
+function prepararTimes(geracoes){
+  let L=emb(G.jog);
+  if(geracoes){ const ad=L.filter(n=>faixaDe(n)==="a"), nov=L.filter(n=>faixaDe(n)!=="a"); if(ad.length&&nov.length){ G.tA=ad; G.tB=nov; return; } }
+  G.tA=L.filter((_,i)=>i%2===0); G.tB=L.filter((_,i)=>i%2===1);
+}
+function trocarTime(t,i){ const [de,para]=t==="A"?[G.tA,G.tB]:[G.tB,G.tA]; para.push(de.splice(i,1)[0]); rj(); }
+function telaTimes(){
+  const col=(nome,L,t)=>`<div class="caixa"><h3>${nome}</h3>${L.map((n,i)=>`<button onclick="trocarTime('${t}',${i})">${esc(n)} <span class="disc">⇄</span></button>`).join("")||`<p class="disc">ninguém</p>`}</div>`;
+  return `<p class="q">Duas equipes</p><p class="disc">Toque num nome para trocar de equipe.</p>
+    <div class="times">${col("Equipe A",G.tA,"A")}${col("Equipe B",G.tB,"B")}</div>
+    <div class="chips" style="margin-top:10px"><button class="chip" onclick="prepararTimes();rj()">Sortear de novo</button>${G.id==="quem_conhece_mais"?`<button class="chip" onclick="prepararTimes(true);rj()">Gerações: adultos × mais novos</button>`:""}</div>
+    <button class="bt grande" ${!G.tA.length||!G.tB.length?"disabled":""} onclick="comecar();rj()">Começar</button>`;
+}
+function eqDe(nome){ return G.tA.includes(nome)?"Equipe A":"Equipe B"; }
+
+/* ---------- segredos: o celular passa de mão em mão ---------- */
+function segredos(listaS, fim){ G.sec={lista:listaS, i:0, vis:false, val:null, fim}; }
+function telaSegredo(){
+  const s=G.sec, it=s.lista[s.i];
+  if(!s.vis) return `<div class="passe"><p class="etq">Passe o celular para</p><p class="passe-nome">${esc(it.quem)}</p>
+    <div class="verso-carta"></div><p class="disc">${s.i+1} de ${s.lista.length} · os outros não olham</p>
+    ${bt("Sou "+it.quem+" — ver","G.sec.vis=true;G.sec.val=null;rj()")}</div>`;
+  return `<div class="segredo"><p class="etq">Só para ${esc(it.quem)}</p>${it.html()}${bt(it.botao||"Pronto, esconder","secOk()")}</div>`;
+}
+function secOk(){
+  const s=G.sec, it=s.lista[s.i];
+  if(it.ok && it.ok()===false) return;
+  s.i++; s.vis=false; s.val=null;
+  if(s.i>=s.lista.length){ G.sec=null; s.fim(); }
+  rj(); $("#jogo").scrollTop=0;
+}
+function escolhas(opts, cls=""){ G.sec.opts=opts;
+  return `<div class="escolhas ${cls}">${opts.map(([v,t],i)=>`<button class="${G.sec.val===v?"on":""}" onclick="G.sec.val=G.sec.opts[${i}][0];rj()">${esc(t)}</button>`).join("")}</div>`; }
+
+/* ---------- cronômetro ---------- */
+let TIMER=null;
+function cron(seg, fim, marcos){ pararCron(); TIMER={total:seg, ini:Date.now(), fim, marcos:marcos||{}, feitos:{}, up:seg===0}; TIMER.int=setInterval(tick,250); }
+function decorrido(){ return TIMER?(Date.now()-TIMER.ini)/1000:0; }
+function fmt(s){ s=Math.max(0,Math.ceil(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function tick(){
+  if(!TIMER) return;
+  const r=TIMER.up?decorrido():TIMER.total-decorrido(), el=document.getElementById("cron");
+  if(el) el.textContent=fmt(TIMER.up?Math.floor(r):r);
+  if(TIMER.up) return;
+  for(const k in TIMER.marcos){ if(r<=+k && !TIMER.feitos[k]){ TIMER.feitos[k]=1; TIMER.marcos[k](); rj(); return; } }
+  if(r<=0){ const f=TIMER.fim; pararCron(); sino(); falar("Tempo!"); if(f) f(); rj(); }
+}
+function pararCron(){ if(TIMER){ clearInterval(TIMER.int); TIMER=null; } }
+function cronHTML(){ return `<div class="cron" id="cron">0:00</div>${TIMER&&!TIMER.up?`<div class="cron-bts"><button onclick="TIMER.total+=30;tick()">+30 s</button><button onclick="TIMER.total=decorrido();tick()">Acabar o tempo</button></div>`:""}`; }
+
+/* ---------- ritual de fechamento ---------- */
+function abrirRitual(){
+  const pres=presentes().map(p=>p.nome);
+  if(!pres.length){ toast("Primeiro, diga quem está na mesa."); irAba("mesa"); return; }
+  G={id:"ritual", f:{nome:"Elogio certeiro", naipe:"ritual", pontos:"nenhum"}, jog:emb(pres), pts:{}, usados:{}, p:"txt", k:0, sec:null, fala:"", falado:""};
+  G.fala=ritual("fechamento").texto;
+  $("#jogo").classList.add("on"); document.body.style.overflow="hidden"; acordado(true); rj();
+}
+IMPL.ritual={ ini(){}, tela(G){
+  if(G.p==="txt") return `<p class="q">Elogio certeiro</p><p>${md(ritual("fechamento").texto)}</p>${bt("Começar","G.k=0;G.fala='Com o celular: '+G.jog[0];ir('vez')")}`;
+  if(G.p==="vez") return `<p class="etq">${G.k+1} de ${G.jog.length}</p>${vez("Com o celular",G.jog[G.k])}<p>Diga para alguém da mesa uma coisa específica que essa pessoa fez ou disse hoje e que você admirou.</p>
+    ${G.k<G.jog.length-1?bt("Passar para "+G.jog[G.k+1],"G.k++;G.fala='Com o celular: '+G.jog[G.k];rj()"):bt("Terminar","ir('fim')")}`;
+  return `<p class="q">Boa noite.</p><p>Obrigado pela varanda de hoje.</p>${bt("Fechar","fecharJogo()")}`;
+}};
+
+/* ================= 1 · EU APOSTO QUE VOCÊ ================= */
+function poolAposta(){
+  const crianca=idadeMin(G.jog)<12;
+  let L=B.aposta.filter(q=>crianca?q.i===0:true).map(q=>q.t);
+  if(crianca) L=L.concat(B.apostaCriancas.map(x=>"{nome}: "+x));
+  return L;
+}
+function apNova(){ G.alvo=sortearVez(G.jog); G.q=semRep("ap",poolAposta()).replace(/\{nome\}/g,G.alvo); G.outros=G.jog.filter(n=>n!==G.alvo); G.marc=G.outros.map(()=>0); G.fala=G.q; G.p="pergunta"; }
+IMPL.eu_aposto_que_voce={ ini(){ apNova(); }, tela(G){
+  if(G.p==="pergunta") return `${vez("Alvo da rodada",G.alvo)}<p class="q">${esc(G.q)}</p><p class="disc">${esc(G.alvo)} responde em segredo; os outros apostam.</p>
+    ${bt("Passar para "+G.alvo+" responder","apResp()")}${btSec("Outra pergunta","apNova();rj()")}`;
+  if(G.p==="apostas") return `<p class="q">${esc(G.q)}</p><p>Cada um diz sua aposta em voz alta, um de cada vez.</p>${bt("Revelar a resposta","ir('revela')")}`;
+  return `<p class="etq">${esc(G.alvo)} respondeu</p><p class="q grande">${esc(G.resp)}</p>
+    <p>Toque uma vez em quem acertou (2 pontos) e duas vezes em quem chegou perto (1 ponto):</p>
+    <div class="chips">${G.outros.map((n,i)=>`<button class="chip ${G.marc[i]===2?"on":G.marc[i]===1?"meio":""}" onclick="G.marc[${i}]=(G.marc[${i}]+2)%3;rj()">${esc(n)}${G.marc[i]===2?" · acertou":G.marc[i]===1?" · perto":""}</button>`).join("")}</div>
+    ${bt("Confirmar e seguir","apPontos()")}`;
+}};
+function apResp(){ segredos([{quem:G.alvo, html:()=>`<p class="q">${esc(G.q)}</p><label for="sr">Sua resposta</label><textarea id="sr"></textarea>`,
+  ok:()=>{ const v=($("#sr").value||"").trim(); if(!v){ toast("Escreva sua resposta."); return false; } G.resp=v; }}], ()=>{ G.p="apostas"; }); rj(); }
+function apPontos(){ G.outros.forEach((n,i)=>{ if(G.marc[i]===2) pt(n,2); else if(G.marc[i]===1) pt(n,1); });
+  if(!G.marc.some(m=>m===2)){ pt(G.alvo,1); toast("Ninguém acertou em cheio: 1 ponto para "+G.alvo+"."); }
+  apNova(); rj(); }
+
+/* ================= 2 · DEGRAUS ================= */
+function dgNova(){ G.q=semRep("dg"+G.nivel,B.degraus[G.nivel]); G.fala=G.q; G.p="pergunta"; }
+IMPL.degraus={ ini(G){ G.nivel=0; G.qn=0; G.leitor=0; G.msg=""; dgNova(); }, tela(G){
+  if(G.p==="pergunta") return `<div class="degrau">${[0,1,2].map(i=>`<span class="${i<=G.nivel?"on":""}">${i+1}</span>`).join("")}</div>
+    <p class="etq">Degrau ${G.nivel+1} · ${["leve","médio","fundo"][G.nivel]}</p>${G.msg?`<p class="aviso">${esc(G.msg)}</p>`:""}
+    ${vez("Lê e responde primeiro",G.jog[G.leitor%G.jog.length])}<p class="q">${esc(G.q)}</p>
+    <p class="disc">Depois, todos respondem, cada um na sua vez. Quem quiser pode dizer “passo”.</p>
+    ${bt("Próxima pergunta","dgProx()")}${btSec("Trocar esta pergunta","dgNova();rj()")}${btSec("Encerrar a conversa","ir('final')")}`;
+  if(G.p==="votar") return `<p class="q">Subir um degrau?</p><p>O celular vai passar por todos. Cada um vota em segredo. Só subimos se todos disserem sim, e ninguém fica sabendo quem disse não.</p>
+    ${bt("Votar em segredo","dgVotar()")}${btSec("Ficar neste degrau","G.msg='';dgNova();rj()")}`;
+  return `<p class="etq">Para terminar</p><p class="q">${esc(B.degrauFinal)}</p><p class="disc">Cada um responde.</p>${bt("Terminar","sairJogo(true)")}`;
+}};
+function dgProx(){ G.qn++; G.leitor++; G.msg=""; if(G.qn%3===0 && G.nivel<2){ G.fala="Subir um degrau?"; ir("votar"); return; } dgNova(); rj(); }
+function dgVotar(){ G.votos=[];
+  segredos(G.jog.map(n=>({quem:n, html:()=>`<p class="q">Subir para o Degrau ${G.nivel+2}?</p>${escolhas([["sim","Sim"],["nao","Ainda não"]])}`,
+    ok:()=>{ if(!G.sec.val){ toast("Escolha uma opção."); return false; } G.votos.push(G.sec.val); }})),
+  ()=>{ if(G.votos.every(v=>v==="sim")){ G.nivel++; G.msg="Todos disseram sim: subimos para o Degrau "+(G.nivel+1)+"."; } else G.msg="Ficamos no Degrau "+(G.nivel+1)+" por enquanto."; dgNova(); });
+  rj(); }
+
+/* ================= 3 · MESMA FRASE, OUTRO TOM ================= */
+function mfNova(){ G.frase=semRep("mf",B.frases); G.ops=emb(G.nivel?B.emocoesDificil:B.emocoesFacil).slice(0,4); G.cor=Math.floor(R()*4);
+  G.ator=sortearVez(G.jog); G.outros=G.jog.filter(n=>n!==G.ator); G.marc=G.outros.map(()=>0); G.fala=G.frase+". "+G.ops.map((e,i)=>(i+1)+", "+e).join(". "); G.p="mostra"; }
+IMPL.mesma_frase_outro_tom={ ini(G){ G.p="nivel"; }, tela(G){
+  if(G.p==="nivel") return `<p class="q">Que emoções?</p>${bt("Fáceis — alegria, raiva, medo…","G.nivel=0;mfNova();rj()")}${btSec("Sutis — ironia, saudade, culpa…","G.nivel=1;mfNova();rj()")}`;
+  const ops=`<ol class="emo">${G.ops.map((e,i)=>`<li><b>${i+1}</b>${esc(e)}</li>`).join("")}</ol>`;
+  if(G.p==="mostra") return `${vez("Ator",G.ator)}<p class="etq">A frase</p><p class="q">“${esc(G.frase)}”</p>${ops}<p class="disc">Todos veem as quatro emoções. Só ${esc(G.ator)} vai saber qual é a sua.</p>
+    ${bt("Passar para "+G.ator,"mfSeg()")}${btSec("Outra frase","mfNova();rj()")}`;
+  if(G.p==="atuar") return `<p class="q">“${esc(G.frase)}”</p>${ops}<p>${esc(G.ator)} diz a frase. Depois, todos mostram ao mesmo tempo, com os dedos, o número da emoção.</p>${bt("Revelar","ir('revela')")}`;
+  return `<p class="etq">Era</p><p class="q grande">${G.cor+1}. ${esc(G.ops[G.cor])}</p><p>Toque em quem acertou:</p>${marcar(G.outros)}${bt("Confirmar e seguir","mfPontos()")}`;
+}};
+function mfSeg(){ segredos([{quem:G.ator, html:()=>`<p class="etq">Sua emoção</p><p class="q grande">${G.cor+1}. ${esc(G.ops[G.cor])}</p><p class="disc">Diga “${esc(G.frase)}” com essa emoção. Não mude as palavras.</p>`}], ()=>{ G.fala="Agora, "+G.ator+" diz a frase."; G.p="atuar"; }); rj(); }
+function mfPontos(){ let k=0; G.outros.forEach((n,i)=>{ if(G.marc[i]){ pt(n,1); k++; } }); if(k) pt(G.ator,k); mfNova(); rj(); }
+
+/* ================= 4 · DESENHE O QUE EU DIGO ================= */
+const FIG={
+ F1:'<rect x="15" y="15" width="70" height="70"/><circle cx="50" cy="50" r="10"/>',
+ F2:'<path d="M20 85L50 35L80 85Z"/><circle cx="50" cy="26" r="9"/>',
+ F3:'<circle cx="20" cy="50" r="15"/><circle cx="50" cy="50" r="15"/><circle cx="80" cy="50" r="15"/>',
+ F4:'<path d="M10 70H90"/><rect x="35" y="40" width="30" height="30"/>',
+ F5:'<circle cx="50" cy="50" r="35"/><path d="M50 15V85"/>',
+ F6:'<rect x="30" y="50" width="40" height="40"/><rect x="37" y="24" width="26" height="26"/>',
+ F7:'<rect x="10" y="25" width="80" height="50"/><path d="M10 25L90 75M90 25L10 75"/>',
+ F8:'<circle cx="50" cy="50" r="38"/><path d="M22 35L78 35L50 82Z"/>',
+ F9:'<path d="M10 85H35V65H60V45H85V25"/>',
+ F10:'<circle cx="25" cy="50" r="18"/><circle cx="82" cy="50" r="7"/><path d="M43 50H75"/>',
+ M1:'<rect x="30" y="40" width="40" height="40"/><path d="M30 40L50 15L70 40Z"/><path d="M38 80V92M62 80V92"/>',
+ M2:'<circle cx="50" cy="50" r="38"/><circle cx="37" cy="40" r="5"/><circle cx="63" cy="40" r="5"/><path d="M33 62Q50 78 67 62"/>',
+ M3:'<path d="M5 70L20 40L35 70Z"/><path d="M35 40L65 40L50 70Z"/><path d="M65 70L80 40L95 70Z"/>',
+ M4:'<rect x="35" y="10" width="30" height="80"/><path d="M35 30H65M35 50H65M35 70H65"/><circle class="p" cx="50" cy="20" r="2.5"/>',
+ M5:'<path d="M50 20L80 50L50 80L20 50Z"/><circle cx="50" cy="20" r="6"/><circle cx="80" cy="50" r="6"/><circle cx="50" cy="80" r="6"/><circle cx="20" cy="50" r="6"/>',
+ M6:'<path d="M5 75L16 45L27 75L38 45L49 75L60 45L71 75L82 45L93 75"/><circle cx="38" cy="30" r="7"/>',
+ M7:'<rect x="15" y="15" width="45" height="45"/><rect x="37.5" y="37.5" width="45" height="45"/>',
+ M8:'<path d="M20 55A30 30 0 0 1 80 55Z"/><rect x="20" y="62" width="60" height="8"/>',
+ M9:'<circle cx="50" cy="50" r="18"/><path d="M75 50H88M50 75V88M25 50H12M50 25V12M67.7 67.7L76.9 76.9M32.3 67.7L23.1 76.9M32.3 32.3L23.1 23.1M67.7 32.3L76.9 23.1"/>',
+ M10:'<path d="M10 88L50 12L90 88Z"/><rect x="40" y="68" width="20" height="20"/>',
+ M11:'<path d="M50 50a5 5 0 0 1 10 0a10 10 0 0 1-20 0a15 15 0 0 1 30 0a20 20 0 0 1-40 0a25 25 0 0 1 50 0a30 30 0 0 1-60 0"/>',
+ M12:'<rect x="17" y="17" width="22" height="22"/><rect x="39" y="17" width="22" height="22"/><rect x="61" y="17" width="22" height="22"/><rect x="17" y="39" width="22" height="22"/><rect class="p" x="39" y="39" width="22" height="22"/><rect x="61" y="39" width="22" height="22"/><rect x="17" y="61" width="22" height="22"/><rect x="39" y="61" width="22" height="22"/><rect x="61" y="61" width="22" height="22"/>',
+ D1:'<path d="M88 50L69 82.9L31 82.9L12 50L31 17.1L69 17.1Z"/><circle cx="50" cy="50" r="32.9"/><path d="M50 17.1L78.5 66.4L21.5 66.4Z"/>',
+ D2:'<circle cx="20" cy="20" r="6"/><circle cx="80" cy="20" r="6"/><circle cx="20" cy="80" r="6"/><circle cx="80" cy="80" r="6"/><path d="M24 24L76 76M76 24L24 76"/>',
+ D3:'<rect x="10" y="65" width="80" height="15"/><path d="M10 65L23 50L36 65Z"/><path d="M37 65L50 15L63 65Z"/><path d="M64 65L77 35L90 65Z"/>',
+ D4:'<path d="M5 30Q17.5 20 30 30T55 30T80 30T95 28"/><path d="M5 70Q17.5 60 30 70T55 70T80 70T95 68"/><circle class="p" cx="35" cy="60" r="3"/><circle class="p" cx="50" cy="50" r="3"/><circle class="p" cx="65" cy="40" r="3"/>',
+ D5:'<rect x="15" y="15" width="70" height="70"/><path d="M50 15L85 50L50 85L15 50Z"/>',
+ D6:'<path class="p" d="M50 50L50 15A35 35 0 0 1 85 50Z"/><path class="p" d="M50 50L50 85A35 35 0 0 1 15 50Z"/><circle cx="50" cy="50" r="35"/><path d="M50 15V85M15 50H85"/>',
+ D7:'<path d="M15 50L40 30L40 42L85 42L85 58L40 58L40 70Z"/><rect x="45" y="8" width="14" height="14"/><circle cx="52" cy="84" r="7"/>',
+ D8:'<path d="M5 92H20V78H35V64H50V50H65V36H80V22"/><path d="M80 22V5"/><path d="M80 5L92 9L80 13Z"/>'
+};
+const figSVG = id => `<svg class="fig" viewBox="0 0 100 100" role="img" aria-label="figura">${FIG[id]||""}</svg>`;
+function dsNova(){ G.desc=sortearVez(G.jog); G.fig=semRep("fig"+G.nivel,B.figuras.filter(f=>f.n===G.nivel)); G.outros=G.jog.filter(n=>n!==G.desc); G.nota=G.outros.map(()=>0);
+  G.fala=(G.modo==="muda"?"Rodada muda. ":"Rodada com perguntas. ")+G.desc+" descreve."; G.p="prep"; }
+IMPL.desenhe_o_que_eu_digo={ ini(G){ G.modo="muda"; G.p="nivel"; }, tela(G){
+  if(G.p==="nivel") return `<p class="q">Que figuras?</p><p class="disc">Papel e lápis para todos.</p>${bt("Fáceis","G.nivel=1;dsNova();rj()")}${btSec("Médias","G.nivel=2;dsNova();rj()")}${btSec("Difíceis","G.nivel=3;dsNova();rj()")}`;
+  if(G.p==="prep") return `${vez("Descreve",G.desc)}<p class="etq">${G.modo==="muda"?"Rodada muda":"Rodada com perguntas"}</p>
+    <p>${G.modo==="muda"?"Os outros desenham <b>sem fazer perguntas</b>.":"Agora os desenhistas <b>podem perguntar à vontade</b>."}</p>
+    <p class="disc">${esc(G.desc)} não pode fazer gestos nem dizer o nome do que a figura parece: só formas, tamanhos e posições.</p>${bt("Passar para "+G.desc,"dsSeg()")}`;
+  return `<p class="etq">A figura era</p><div class="figura">${figSVG(G.fig.id)}</div><p>${esc(G.desc)} dá a cada desenho uma nota de 0 a 3:</p>
+    ${G.outros.map((n,i)=>`<div class="notas"><span>${esc(n)}</span>${[0,1,2,3].map(v=>`<button class="${G.nota[i]===v?"on":""}" onclick="G.nota[${i}]=${v};rj()">${v}</button>`).join("")}</div>`).join("")}
+    <p class="disc">${G.modo==="muda"?"Na próxima rodada, com perguntas. Comparem depois!":"Ficou mais parecido com perguntas?"}</p>${bt("Confirmar e seguir","dsPontos()")}`;
+}};
+function dsSeg(){ const seg=G.modo==="muda"?120:180;
+  segredos([{quem:G.desc, botao:"Terminei de descrever", html:()=>`<div class="figura">${figSVG(G.fig.id)}</div>${TIMER?cronHTML():bt("Começar o tempo ("+(seg/60)+" min)","cron("+seg+");rj()")}`, ok:()=>{ pararCron(); }}],
+    ()=>{ G.fala="Mostrem os desenhos."; G.p="revela"; }); rj(); }
+function dsPontos(){ let soma=0; G.outros.forEach((n,i)=>{ pt(n,G.nota[i]); soma+=G.nota[i]; }); pt(G.desc,Math.ceil(soma/Math.max(1,G.outros.length)));
+  G.modo=G.modo==="muda"?"perguntas":"muda"; dsNova(); rj(); }
+
+/* ================= 5 · CONTAGEM EM SILÊNCIO ================= */
+IMPL.contagem_em_silencio={ ini(G){ G.meta=Math.max(6,2*G.jog.length); G.tent=0; G.var=null; G.p="prep"; G.fala="Contagem em silêncio. Meta: "+G.meta; }, tela(G){
+  const rec=S.recordes.contagem&&S.recordes.contagem[G.jog.length];
+  if(G.p==="prep") return `<p class="etq">Meta do grupo</p><div class="campo"><span>Chegar até</span><button onclick="G.meta=Math.max(3,G.meta-1);rj()">−</button><b>${G.meta}</b><button onclick="G.meta++;rj()">+</button></div>
+    ${G.var?`<div class="caixa"><h3>${esc(G.var.nome)}</h3><p style="margin:0">${md(G.var.t)}</p></div>`:""}
+    <div class="chips" style="margin-top:10px"><button class="chip" onclick="G.var=um(B.contagem);G.fala=G.var.nome+'. '+G.var.t;rj()">Sortear uma variação</button>${G.var?`<button class="chip" onclick="G.var=null;rj()">Sem variação</button>`:""}</div>
+    <p class="disc">Alguém diz “1”; depois, qualquer um diz o próximo. Sem combinar ordem nem fazer sinal. Se dois falarem juntos, volta para o 1. Ninguém diz dois números seguidos.</p>
+    ${rec?`<p class="disc">Recorde desta mesa de ${G.jog.length}: chegar a ${rec.meta} em ${rec.tent} tentativa(s).</p>`:""}
+    ${bt("Começar","G.tent=1;cron(0);ir('contando')")}`;
+  if(G.p==="contando") return `<p class="etq">Meta</p><p class="q grande" style="text-align:center">${G.meta}</p>${cronHTML()}<p style="text-align:center">Tentativa ${G.tent}</p>
+    ${btSec("Falaram juntos: voltar ao 1","G.tent++;rj()")}${bt("Chegamos!","ctFim()")}`;
+  return `<p class="q">Chegaram a ${G.meta}!</p><p>${G.tent===1?"De primeira.":"Em "+G.tent+" tentativas."} ${G.novo?"<b>Novo recorde da mesa.</b>":""}</p>
+    ${bt("De novo, com meta "+(G.meta+2),"G.meta+=2;G.var=null;ir('prep')")}${btSec("Mesma meta","ir('prep')")}${btSec("Terminar","sairJogo(true)")}`;
+}};
+function ctFim(){ pararCron(); const n=G.jog.length; S.recordes.contagem=S.recordes.contagem||{}; const r=S.recordes.contagem[n];
+  G.novo=!r || G.meta>r.meta || (G.meta===r.meta && G.tent<r.tent);
+  if(G.novo){ S.recordes.contagem[n]={meta:G.meta, tent:G.tent, data:hoje()}; save(); }
+  G.fala="Chegaram a "+G.meta+"!"; ir("fim"); }
+
+/* ================= 6 · RESGATE ================= */
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+IMPL.resgate={ ini(G){ G.p="lista"; }, tela(G){
+  const rec=S.recordes.resgate||{};
+  if(G.p==="lista") return `<p class="q">Escolham o enigma</p><div class="lista-enig">${B.enigmas.map((e,i)=>`<button onclick="rsIni(${i})"><span><b>${esc(e.nome)}</b><br><span class="disc">a partir de ${e.idade} anos</span></span><span class="disc">${rec[e.id]?"✓ "+fmt(rec[e.id]):""}</span></button>`).join("")}</div>`;
+  const e=G.en;
+  if(G.p==="intro") return `<p class="etq">${esc(e.nome)}</p><p class="q">${esc(e.intro)}</p><p>Cada um vai ver suas pistas em segredo. <b>Ninguém mostra a tela</b>: só se pode dizer em voz alta o que leu. Vocês terão 8 minutos.</p>${bt("Distribuir as pistas","rsDist()")}`;
+  if(G.p==="tempo"||G.p==="responder") return `<p class="etq">${esc(e.nome)}</p><p>${esc(e.intro)}</p>${G.p==="tempo"?cronHTML():`<p class="aviso">O tempo acabou, mas ainda dá para responder.</p>`}
+    <label for="rr">Resposta do grupo</label><input type="text" id="rr" autocomplete="off">${bt("Responder","rsResp()")}
+    <p class="disc">Alguém esqueceu a pista? Toque no nome para rever em segredo:</p><div class="chips">${G.jog.map((n,i)=>`<button class="chip" onclick="rsRever(${i})">${esc(n)}</button>`).join("")}</div>`;
+  const certo=norm(G.resp)===norm(e.resposta);
+  return `<p class="etq">Vocês responderam</p><p class="q">${esc(G.resp)}</p><p class="etq">A resposta é</p><p class="q">${esc(e.resposta)}</p>${e.explica?`<p class="disc">${esc(e.explica)}</p>`:""}
+    <p>${certo?"Parece certo!":"Confiram: está certo?"} Tempo: ${fmt(G.seg)}.</p>${bt("Escapamos!","rsFim(true)")}${btSec("Não deu","rsFim(false)")}`;
+}};
+function rsIni(i){ G.en=B.enigmas[i]; G.fala=G.en.intro; ir("intro"); }
+function rsDist(){ const e=G.en, n=G.jog.length, ordem=e.pistas.map((_,i)=>i).filter(i=>i!==e.conf); if(e.conf>=0) ordem.push(e.conf);
+  G.minhas=G.jog.map(()=>[]); ordem.forEach((pi,k)=>G.minhas[k%n].push(e.pistas[pi]));
+  segredos(G.jog.map((nome,i)=>({quem:nome, html:()=>rsPistasHTML(i)})), ()=>{ G.t0=Date.now(); G.fala="Valendo! Oito minutos."; cron(480,()=>{ G.p="responder"; }); G.p="tempo"; }); rj(); }
+function rsPistasHTML(i){ const L=G.minhas[i]; return L.length?`<p class="etq">Suas pistas</p><ol>${L.map(p=>`<li style="margin-bottom:8px">${esc(p)}</li>`).join("")}</ol><p class="disc">Guarde de cabeça. Você vai dizer em voz alta, sem mostrar.</p>`:`<p class="q">Você não tem pista.</p><p>Seu papel: organizar a conversa e anotar o que os outros disserem.</p>`; }
+function rsRever(i){ const volta=G.p; segredos([{quem:G.jog[i], html:()=>rsPistasHTML(i)}], ()=>{ G.p=TIMER?"tempo":(volta==="tempo"?"responder":volta); }); rj(); }
+function rsResp(){ const v=($("#rr").value||"").trim(); if(!v) return toast("Escrevam a resposta."); G.resp=v; G.seg=(Date.now()-G.t0)/1000; pararCron(); G.fala="A resposta é: "+G.en.resposta; ir("resultado"); }
+function rsFim(ok){ if(ok){ S.recordes.resgate=S.recordes.resgate||{}; const r=S.recordes.resgate[G.en.id]; if(!r||G.seg<r){ S.recordes.resgate[G.en.id]=Math.round(G.seg); save(); } pt("Grupo",1); }
+  G.p="lista"; rj(); }
+
+/* ================= 7 · MERCADO DE TROCAS ================= */
+const ITENS=["maçã","pão","peixe","queijo","mel","lã"];
+function agrupa(L){ const c={}; L.forEach(x=>c[x]=(c[x]||0)+1); return Object.entries(c).map(([k,v])=>(v>1?v+" × ":"")+k).join(", "); }
+function mcDistribuir(){
+  const n=G.jog.length;
+  for(let t=0;t<2000;t++){
+    const enc=emb(B.encomendas).slice(0,n), dem={};
+    enc.forEach(e=>e.itens.forEach(i=>dem[i]=(dem[i]||0)+1));
+    if(Object.values(dem).some(v=>v>6)) continue;
+    const pool=emb(ITENS.flatMap(i=>Array(6).fill(i))), maos=G.jog.map((_,k)=>pool.slice(k*4,k*4+4));
+    const completa=(e,m)=>{ const c={}; m.forEach(x=>c[x]=(c[x]||0)+1); return e.itens.every(i=>(c[i]=(c[i]||0)-1)>=0); };
+    if(enc.some((e,k)=>completa(e,maos[k]))) continue;
+    G.enc=enc; G.maos=maos; G.banco=agrupa(pool.slice(4*n)); return;
+  }
+}
+IMPL.mercado_de_trocas={ ini(G){ mcDistribuir(); G.rev=null; G.p="prep"; G.fala="Mercado de trocas."; }, tela(G){
+  if(G.p==="prep") return `<div class="caixa"><h3>Material</h3><p style="margin:0">Papeizinhos com as mercadorias: ${ITENS.join(", ")}. Seis de cada. O que sobrar fica num monte, o banco.</p></div>
+    <p>Cada um vai ver em segredo sua <b>encomenda</b> (as 3 mercadorias que precisa juntar) e sua <b>mão</b> (os 4 papeizinhos com que começa).</p>
+    <p class="disc">Trocas são feitas na hora. Promessas para depois valem, mas não obrigam ninguém. 8 minutos.</p>${bt("Distribuir em segredo","mcSeg()")}`;
+  if(G.p==="feira") return `<p class="etq">O mercado está aberto</p>${cronHTML()}
+    ${G.rev?`<div class="caixa" style="border-color:var(--n-negociar)"><p class="etq" style="margin-top:0">Reviravolta</p><h3>${esc(G.rev.nome)}</h3><p style="margin:0">${md(G.rev.t)}</p></div>`:`<p class="disc" style="text-align:center">Na metade do tempo vem uma reviravolta.</p>`}
+    <p class="disc">Banco: ${esc(G.banco)||"vazio"}.</p>${btSec("Fechar o mercado agora","pararCron();ir('fim')")}`;
+  return `<p class="q">Mercado fechado</p><p>Cada um revela a encomenda. Completa vale 5; incompleta, 1 por mercadoria que tiver. Quem ajudou alguém a completar ganha 1 por ajuda.</p>
+    ${G.jog.map((n,i)=>`<div class="notas"><span><b>${esc(n)}</b><br><span class="disc">${esc(G.enc[i].nome)}: ${esc(G.enc[i].itens.join(", "))}</span></span>
+      <button onclick="pt(G.jog[${i}],-1);rj()">−</button><b style="min-width:2em;text-align:center">${G.pts[n]||0}</b><button onclick="pt(G.jog[${i}],1);rj()">+</button><button onclick="pt(G.jog[${i}],5);rj()">+5</button></div>`).join("")}
+    ${bt("Terminar","sairJogo(true)")}`;
+}};
+function mcSeg(){ segredos(G.jog.map((n,i)=>({quem:n, html:()=>`<p class="etq">Sua encomenda</p><p class="q">${esc(G.enc[i].nome)}</p><p>${esc(agrupa(G.enc[i].itens))}</p>
+    <p class="etq">Sua mão</p><p class="q">${esc(agrupa(G.maos[i]))}</p><p class="disc">Pegue esses papeizinhos. A encomenda fica em segredo.</p>`})),
+  ()=>{ G.fala="O mercado está aberto!"; G.p="feira"; cron(480, ()=>{ G.fala="O mercado fechou."; G.p="fim"; }, {240:()=>{ G.rev=um(B.reviravoltas); sino(); G.fala="Reviravolta! "+G.rev.nome+". "+G.rev.t; falar(G.fala); G.falado=G.fala; }}); }); rj(); }
+
+/* ================= 8 · ILHA DOS RECURSOS ================= */
+const evNome = n => G.ev && G.ev.nome===n;
+IMPL.ilha_dos_recursos={ ini(G){ G.claras=false; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Ilha dos recursos</p><p>A ilha começa com ${4*G.jog.length} peixes. A cada rodada, cada um escolhe em segredo: <b>Cuidar</b> (pescar 1) ou <b>Pegar</b> (pescar 3). O que sobra se reproduz. São 6 rodadas. Se a ilha chegar viva ao fim, todos ganham 5 peixes.</p>
+    <label class="marca"><input type="checkbox" ${G.claras?"checked":""} onchange="G.claras=this.checked"> Às claras: mostrar <b>quem</b> pegou, não só quantos</label>${bt("Começar","ilIni()")}`;
+  const peixes="🐟".repeat(Math.min(G.est,60));
+  if(G.p==="rodada") return `<p class="etq">Rodada ${G.rod} de 6</p><p><span class="estoque">${G.est}</span> peixes na ilha</p><div class="peixes">${peixes}</div>
+    ${G.ev?`<div class="caixa"><p class="etq" style="margin-top:0">Evento</p><h3>${esc(G.ev.nome)}</h3><p style="margin:0">${md(G.ev.t)}</p></div>`:""}
+    <p class="disc">Cuidar = ${G.vc} peixe${G.vc>1?"s":""} · Pegar = ${G.vp} peixes.</p>
+    ${evNome("Sem conversa")?bt("Escolher em segredo","ilEscolher()"):bt("Conversa livre (2 min)","cron(120,()=>{G.p='conversa_fim'});ir('conversa')")+btSec("Pular a conversa","ilEscolher()")}`;
+  if(G.p==="conversa"||G.p==="conversa_fim") return `<p class="etq">Rodada ${G.rod} · conversa livre</p>${G.p==="conversa"?cronHTML():""}
+    ${evNome("Promessa pública")?`<p class="aviso">Antes de escolher, cada um diz em voz alta o que vai fazer. Não precisa cumprir.</p>`:""}
+    <p class="disc">Combinem, prometam, desconfiem. Depois, cada um escolhe sozinho.</p>${bt("Escolher em segredo","pararCron();ilEscolher()")}`;
+  if(G.p==="resultado"){ const r=G.res;
+    return `<p class="etq">Rodada ${G.rod} de 6</p><p class="q">${r.pegam.length} pegaram, ${r.cuidam.length} cuidaram.</p>
+      ${G.claras?`<p>Pegaram: ${lista(r.pegam)||"ninguém"}.<br>Cuidaram: ${lista(r.cuidam)||"ninguém"}.</p>`:""}
+      ${r.falta?`<p class="aviso">Não havia peixe para todos: quem pegou ficou sem nada nesta rodada.</p>`:""}
+      ${r.festa?`<p class="aviso">Festa na ilha: todos cuidaram, e cada um ganha 2 peixes extras.</p>`:""}
+      <p><span class="estoque">${G.est}</span> peixes na ilha ${r.seca?"(seca: não se reproduziram)":"depois da reprodução"}.</p>
+      ${evNome("Confissão")?`<p class="aviso">Confissão: quem quiser diz o que escolheu, ou mente.</p>`:""}
+      ${bt(G.est<=0||G.rod>=6?"Ver o fim":"Próxima rodada","ilProx()")}`; }
+  return `<p class="q">${G.viva?"A ilha sobreviveu!":"A ilha ficou vazia."}</p><p>${G.viva?"Todos ganham 5 peixes de bônus.":"Ninguém ganha o bônus."}</p>
+    <div class="caixa"><h3>Peixes de cada um</h3>${placarHTML(false)}</div>${bt("Terminar","sairJogo(true)")}`;
+}};
+function ilIni(){ const n=G.jog.length; G.max=4*n; G.est=4*n; G.rod=1; G.peixes={}; G.jog.forEach(p=>G.peixes[p]=0);
+  const rs=emb([2,3,4,5,6]).slice(0,2+Math.floor(R()*2)), evs=emb(B.eventos); G.evRod={}; rs.forEach((r,k)=>G.evRod[r]=evs[k]); ilRodada(); rj(); }
+function ilRodada(){ G.ev=G.evRod[G.rod]||null;
+  if(evNome("Cardume")) G.est+=4; if(evNome("Tempestade")) G.est-=Math.floor(G.est/3); if(evNome("Barco estrangeiro")) G.est=Math.max(0,G.est-2);
+  G.vc=evNome("Maré boa")?2:1; G.vp=evNome("Rede furada")?2:3; G.fala="Rodada "+G.rod+". "+G.est+" peixes na ilha."+(G.ev?" Evento: "+G.ev.nome+". "+G.ev.t:""); G.p="rodada"; }
+function ilEscolher(){ G.esc={};
+  segredos(G.jog.map(n=>({quem:n, html:()=>`<p>${G.est} peixes na ilha.</p>${escolhas([["c","Cuidar · pescar "+G.vc],["p","Pegar · pescar "+G.vp]])}<p class="disc">${G.claras?"Nesta partida às claras, todos vão saber o que você escolheu.":"Ninguém vai saber o que você escolheu."}</p>`,
+    ok:()=>{ if(!G.sec.val){ toast("Escolha uma opção."); return false; } G.esc[n]=G.sec.val; }})), ilCalc); rj(); }
+function ilCalc(){ const pegam=G.jog.filter(p=>G.esc[p]==="p"), cuidam=G.jog.filter(p=>G.esc[p]!=="p"), dem=pegam.length*G.vp+cuidam.length*G.vc; let falta=false;
+  if(dem<=G.est){ pegam.forEach(p=>G.peixes[p]+=G.vp); cuidam.forEach(p=>G.peixes[p]+=G.vc); G.est-=dem; }
+  else { falta=true; cuidam.forEach(p=>{ const q=Math.min(G.vc,G.est); G.peixes[p]+=q; G.est-=q; }); }
+  const festa=evNome("Festa na ilha")&&!pegam.length; if(festa) G.jog.forEach(p=>G.peixes[p]+=2);
+  const seca=evNome("Seca"); if(!seca && G.est>0) G.est=Math.min(G.max, G.est+Math.floor(G.est/2));
+  G.res={pegam,cuidam,falta,festa,seca}; G.fala=pegam.length+" pegaram, "+cuidam.length+" cuidaram. Restam "+G.est+" peixes."; G.p="resultado"; }
+function ilProx(){ if(G.est<=0||G.rod>=6){ G.viva=G.est>0; G.jog.forEach(p=>pt(p,G.peixes[p]+(G.viva?5:0))); G.fala=G.viva?"A ilha sobreviveu!":"A ilha ficou vazia."; G.p="fim"; }
+  else { G.rod++; ilRodada(); } rj(); }
+
+/* ================= 9 · DOIS FATOS E UMA INVENÇÃO ================= */
+function dfNova(){ G.cont=sortearVez(G.jog); G.tema=semRep("tema",B.temas); G.outros=G.jog.filter(n=>n!==G.cont); G.marc=G.outros.map(()=>0); G.fala="Vez de "+G.cont+". Tema: "+G.tema; G.p="tema"; }
+IMPL.dois_fatos_e_uma_invencao={ ini(){ dfNova(); }, tela(G){
+  if(G.p==="tema") return `${vez("Conta",G.cont)}<p class="etq">Tema para ajudar (pode ignorar)</p><p class="q">${esc(G.tema)}</p>
+    ${bt("Pensar por 1 minuto","cron(60,()=>{G.p='contar'});ir('pensando')")}${btSec("Já sei","ir('contar')")}${btSec("Outro tema","G.tema=semRep('tema',B.temas);G.fala=G.tema;rj()")}`;
+  if(G.p==="pensando") return `${vez("Pensando",G.cont)}<p class="q">${esc(G.tema)}</p>${cronHTML()}${bt("Pronto","pararCron();ir('contar')")}`;
+  if(G.p==="contar") return `${vez("Conta",G.cont)}<ol><li>${esc(G.cont)} conta três coisas da própria vida: duas verdadeiras e uma inventada.</li><li>Cada um pode fazer <b>uma pergunta</b> sobre qualquer das três.</li><li>Todos votam juntos, mostrando 1, 2 ou 3 dedos.</li></ol>${bt("Revelar","ir('revela')")}`;
+  return `<p>${esc(G.cont)} revela qual era a invenção e conta mais sobre a história verdadeira que mais surpreendeu.</p><p>Toque em quem acertou:</p>${marcar(G.outros)}${bt("Confirmar e seguir","dfPontos()")}`;
+}};
+function dfPontos(){ let k=0; G.outros.forEach((n,i)=>{ if(G.marc[i]){ pt(n,1); k++; } }); if(G.outros.length-k) pt(G.cont,G.outros.length-k); dfNova(); rj(); }
+
+/* ================= 10 · PALAVRA-IRMÃ ================= */
+IMPL.palavra_irma={ ini(G){ G.dois=false; G.branco=false; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Palavra-irmã</p><p>Todos recebem a mesma palavra, menos um, que recebe uma parecida e não sabe que é o diferente.</p>
+    ${G.jog.length>=7?`<label class="marca"><input type="checkbox" ${G.dois?"checked":""} onchange="G.dois=this.checked"> Dois diferentes</label>`:""}
+    <label class="marca"><input type="checkbox" ${G.branco?"checked":""} onchange="G.branco=this.checked"> Em branco: o diferente não recebe palavra e sabe disso</label>${bt("Começar","piNova();rj()")}`;
+  if(G.p==="distribuir") return `<p>Cada um vai ver sua palavra em segredo.</p>${bt("Distribuir as palavras","piSeg()")}`;
+  if(G.p==="falar") return `<p class="q">Duas voltas</p><p>Na ordem abaixo, cada um diz <b>uma palavra</b> ligada à sua. Nem óbvia demais, nem vaga demais.</p><ol>${G.ordem.map(n=>`<li>${esc(n)}</li>`).join("")}</ol>${bt("Hora de apontar","G.fala='Contem até três e apontem juntos para quem acham que é o diferente.';ir('apontar')")}`;
+  if(G.p==="apontar") return `<p class="q">Contem até três e apontem juntos para quem acham que é o diferente.</p><p class="disc">Se o mais apontado for o diferente, ele ainda pode adivinhar a palavra dos outros.</p>${bt("Revelar","ir('revela')")}`;
+  return `<p class="etq">${G.difs.length>1?"Os diferentes eram":"O diferente era"}</p><p class="q grande">${lista(G.difs)}</p>
+    <p>Palavra da maioria: <b>${esc(G.maior)}</b>. ${G.branco?"O diferente estava em branco.":`Palavra do diferente: <b>${esc(G.menor)}</b>.`}</p>
+    ${bt("Escapou (3 pontos)","G.difs.forEach(d=>pt(d,3));piNova();rj()")}${btSec("Foi pego, mas adivinhou a palavra (2)","G.difs.forEach(d=>pt(d,2));piNova();rj()")}${btSec("Foi pego e errou (1 para cada um dos outros)","G.jog.filter(n=>!G.difs.includes(n)).forEach(n=>pt(n,1));piNova();rj()")}`;
+}};
+function piNova(){ const idade=idadeMin(G.jog), par=semRep("pi"+idade,B.pares.filter(p=>p.i<=idade)), troca=R()<.5;
+  G.maior=troca?par.b:par.a; G.menor=troca?par.a:par.b; G.difs=emb(G.jog).slice(0,G.dois&&G.jog.length>=7?2:1); G.ordem=emb(G.jog); G.fala=""; G.p="distribuir"; }
+function piSeg(){ segredos(G.jog.map(n=>({quem:n, html:()=>G.difs.includes(n)&&G.branco?`<p class="q">Você não recebeu palavra.</p><p>Você é o diferente: descubra a palavra dos outros pelas pistas e finja que sabe.</p>`:`<p class="etq">Sua palavra</p><p class="q grande">${esc(G.difs.includes(n)?G.menor:G.maior)}</p>`})),
+  ()=>{ G.fala="Duas voltas. Cada um diz uma palavra ligada à sua. Começa "+G.ordem[0]+"."; G.p="falar"; }); rj(); }
+
+/* ================= 11 · DEBATE RELÂMPAGO ================= */
+IMPL.debate_relampago={ times:true, ini(G){ G.def="A"; dbNova(); }, tela(G){
+  const nomeEq=t=>"Equipe "+t, op=G.def==="A"?"B":"A", membros=t=>lista(t==="A"?G.tA:G.tB);
+  if(G.p==="tese") return `<p class="etq">A tese</p><p class="q">${esc(G.tese)}</p><p><b>${nomeEq(G.def)}</b> (${membros(G.def)}) defende.<br><b>${nomeEq(op)}</b> (${membros(op)}) é contra.</p>
+    ${bt("Começar","G.k=0;G.tent=0;dbFala();ir('passo')")}${btSec("Outra tese","dbNova();rj()")}`;
+  if(G.p==="passo"){ const s=G.passos[G.k];
+    if(s.t==="fala") return `<p class="etq">${esc(G.tese)}</p><p class="q">${nomeEq(s.eq)}: ${esc(s.rot)}</p><p class="disc">${membros(s.eq)}</p>${TIMER?cronHTML():bt("Começar o tempo ("+(s.seg>=60?"1 min":s.seg+" s")+")","cron("+s.seg+");rj()")}${btSec("Próximo","dbAv()")}`;
+    if(s.t==="resumo") return `<p class="etq">${esc(G.tese)}</p><p class="q">${nomeEq(s.eq)} resume o argumento da ${nomeEq(s.eq==="A"?"B":"A")}</p><p>Em até 20 segundos. Depois, a outra equipe diz se foi isso.</p>${G.tent?`<p class="aviso">Última tentativa.</p>`:""}
+      ${TIMER?cronHTML():bt("Começar o tempo (20 s)","cron(20);rj()")}<div class="escolhas" style="margin-top:14px"><button onclick="dbResumo(true)">Foi isso</button><button onclick="dbResumo(false)">Não foi</button></div>`;
+    return `<p class="q">Votação secreta</p><p>Cada um dá ao argumento <b>da outra equipe</b> uma nota de 1 a 3: o quanto aquilo fez pensar. Vence a maior média.</p>${bt("Votar em segredo","dbVotar()")}`; }
+  const mA=G.media.A, mB=G.media.B;
+  return `<p class="etq">Resultado</p><p>Equipe A: média ${mA.toFixed(1)} · Equipe B: média ${mB.toFixed(1)}</p><p class="q">${mA===mB?"Empate.":(mA>mB?"Equipe A":"Equipe B")+" venceu a votação."}</p>
+    ${bt("Nova tese, lados trocados","G.def=G.def==='A'?'B':'A';dbNova();rj()")}${btSec("Terminar","sairJogo(true)")}`;
+}};
+function dbNova(){ const d=G.def, o=d==="A"?"B":"A"; G.tese=semRep("tese",B.teses);
+  G.passos=[{t:"fala",eq:d,seg:60,rot:"a favor"},{t:"resumo",eq:o},{t:"fala",eq:o,seg:60,rot:"contra"},{t:"resumo",eq:d},{t:"fala",eq:d,seg:30,rot:"réplica"},{t:"voto"}];
+  G.fala="A tese é: "+G.tese+". Equipe "+d+" defende."; G.p="tese"; }
+function dbFala(){ const s=G.passos[G.k]; G.fala=s.t==="fala"?"Equipe "+s.eq+": "+s.rot+".":s.t==="resumo"?"Equipe "+s.eq+" resume o argumento da outra equipe.":"Votação secreta."; }
+function dbAv(){ pararCron(); G.k++; G.tent=0; dbFala(); rj(); }
+function dbResumo(ok){ const s=G.passos[G.k]; pararCron(); if(ok){ if(!G.tent) pt("Equipe "+s.eq,1); dbAv(); } else if(!G.tent){ G.tent=1; rj(); } else dbAv(); }
+function dbVotar(){ G.notas={A:[],B:[]}; const todos=[...G.tA,...G.tB];
+  segredos(todos.map(n=>{ const outra=G.tA.includes(n)?"B":"A"; return {quem:n, html:()=>`<p>Nota para o argumento da <b>Equipe ${outra}</b>:</p>${escolhas([[1,"1 · pouco"],[2,"2 · bastante"],[3,"3 · muito"]])}`,
+    ok:()=>{ if(!G.sec.val){ toast("Escolha uma nota."); return false; } G.notas[outra].push(G.sec.val); }}; }),
+  ()=>{ const m=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:0; G.media={A:m(G.notas.A),B:m(G.notas.B)};
+    if(G.media.A!==G.media.B) pt(G.media.A>G.media.B?"Equipe A":"Equipe B",2); G.fala=G.media.A===G.media.B?"Empate.":(G.media.A>G.media.B?"Equipe A":"Equipe B")+" venceu."; G.p="resultado"; }); rj(); }
+
+/* ================= 12 · QUEM CONHECE MAIS ================= */
+IMPL.quem_conhece_mais={ times:true, ini(){ qcNova(); }, tela(G){
+  if(G.p==="pergunta") return `${vez("Sobre",G.alvo)}<p class="q">${esc(G.q)}</p><p class="disc">${esc(G.alvo)} (${eqDe(G.alvo)}) responde em segredo.</p>${bt("Passar para "+G.alvo+" responder","qcResp()")}${btSec("Outra pergunta","qcNova();rj()")}`;
+  if(G.p==="palpites") return `<p class="q">${esc(G.q)}</p><p>Cada equipe combina um palpite em voz baixa. A ${eqDe(G.alvo)} joga sem a ajuda de ${esc(G.alvo)}.</p>${bt("Revelar","ir('revela')")}`;
+  if(G.p==="revela") return `<p class="etq">${esc(G.alvo)} respondeu</p><p class="q grande">${esc(G.resp)}</p>
+    <div class="escolhas"><button onclick="pt('Equipe A',2);qcNova();rj()">Só a A acertou</button><button onclick="pt('Equipe B',2);qcNova();rj()">Só a B acertou</button><button onclick="pt('Equipe A',1);pt('Equipe B',1);qcNova();rj()">As duas</button><button onclick="qcNova();rj()">Nenhuma</button></div>
+    ${btSec("Rodada relâmpago (5 perguntas)","G.rk=0;qcRel();rj()")}`;
+  if(G.p==="rel") return `<p class="etq">Relâmpago ${G.rk+1} de 5</p>${vez("Sobre",G.alvo)}<p class="q">${esc(G.q)}</p><p class="disc">Quem responder certo primeiro pontua. ${esc(G.alvo)} confirma.</p>
+    <div class="escolhas"><button onclick="pt('Equipe A',2);G.rk++;qcRel();rj()">Ponto da A</button><button onclick="pt('Equipe B',2);G.rk++;qcRel();rj()">Ponto da B</button><button onclick="G.rk++;qcRel();rj()">Ninguém</button></div>`;
+  return `<p class="q">Fim do relâmpago</p><div class="caixa">${placarHTML(false)}</div>${bt("Terminar","sairJogo(true)")}${btSec("Continuar jogando","qcNova();rj()")}`;
+}};
+function qcNova(){ G.alvo=sortearVez(G.jog); G.q=semRep("qc",B.conhece).replace(/\{nome\}/g,G.alvo); G.fala=G.q; G.p="pergunta"; }
+function qcResp(){ segredos([{quem:G.alvo, html:()=>`<p class="q">${esc(G.q)}</p><label for="sr">Sua resposta</label><input type="text" id="sr" autocomplete="off">`,
+  ok:()=>{ const v=($("#sr").value||"").trim(); if(!v){ toast("Escreva sua resposta."); return false; } G.resp=v; }}], ()=>{ G.p="palpites"; }); rj(); }
+function qcRel(){ if(G.rk>=5){ G.fala="Fim do relâmpago."; G.p="fimrel"; return; } G.alvo=um(G.jog); G.q=semRep("qc",B.conhece).replace(/\{nome\}/g,G.alvo); G.fala=G.q; G.p="rel"; }
+
+/* ================= 13 · SOMA QUINZE ================= */
+IMPL.soma_quinze={ ini(G){ G.prim=0; s15Nova(); }, tela(G){
+  const nome=i=>G.jog[i];
+  const meus=i=>[1,2,3,4,5,6,7,8,9].filter(n=>G.dono[n]===i);
+  const topo=`<div class="lados">${[0,1].map(i=>`<div class="${G.vez===i&&G.venc==null?"on":""}" style="--cl:var(--j${i})"><b>${esc(nome(i))}</b><br><span class="disc">${meus(i).join(" · ")||"—"}</span></div>`).join("")}</div>`;
+  const msg=G.venc!=null?(G.venc<0?`<p class="q">Empate.</p>`:`<p class="q">${esc(nome(G.venc))} venceu: ${G.trio.join(" + ")} = 15</p>`):`<p class="etq">Vez de ${esc(nome(G.vez))}</p>`;
+  return topo+msg+`<div class="grade9">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="${G.dono[n]>=0?"d"+G.dono[n]:""} ${G.trio&&G.trio.includes(n)?"trio":""}" ${G.dono[n]>=0||G.venc!=null?"disabled":""} onclick="s15Joga(${n})">${n}</button>`).join("")}</div>
+    <p class="disc">Vence quem tiver três números que somem exatamente 15.</p>${G.venc!=null?bt("Revanche","G.prim=1-G.prim;s15Nova();rj()")+btSec("Terminar","sairJogo(true)"):""}`;
+}};
+function s15Nova(){ G.dono=Array(10).fill(-1); G.vez=G.prim; G.venc=null; G.trio=null; G.fala="Soma quinze. Começa "+G.jog[G.vez]+"."; }
+function s15Joga(n){ if(G.dono[n]>=0||G.venc!=null) return; G.dono[n]=G.vez;
+  const m=[1,2,3,4,5,6,7,8,9].filter(x=>G.dono[x]===G.vez);
+  for(let a=0;a<m.length;a++) for(let b=a+1;b<m.length;b++) for(let c=b+1;c<m.length;c++) if(m[a]+m[b]+m[c]===15){ G.venc=G.vez; G.trio=[m[a],m[b],m[c]]; pt(G.jog[G.vez],1); G.fala=G.jog[G.vez]+" venceu!"; rj(); return; }
+  if(G.dono.slice(1).every(d=>d>=0)){ G.venc=-1; G.fala="Empate."; } else G.vez=1-G.vez;
+  rj(); }
+
+/* ================= 14 · PALITOS ================= */
+IMPL.palitos={ times:true, timesSe:2, ini(G){ G.lados=G.tA?["Equipe A","Equipe B"]:[G.jog[0],G.jog[1]||"Outro lado"]; G.modo="perde"; G.classico=true; G.prim=0; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Palitos</p><p>Na sua vez, tire quantos palitos quiser, mas de uma fileira só.</p>
+    <label>Quem tira o último palito…</label><div class="chips"><button class="chip ${G.modo==="perde"?"on":""}" onclick="G.modo='perde';rj()">perde</button><button class="chip ${G.modo==="ganha"?"on":""}" onclick="G.modo='ganha';rj()">ganha</button></div>
+    <label>Fileiras</label><div class="chips"><button class="chip ${G.classico?"on":""}" onclick="G.classico=true;rj()">1, 3, 5, 7</button><button class="chip ${!G.classico?"on":""}" onclick="G.classico=false;rj()">sorteadas</button></div>
+    ${bt("Começar","plNova();rj()")}`;
+  const topo=`<div class="lados">${[0,1].map(i=>`<div class="${G.vez===i&&G.venc==null?"on":""}" style="--cl:var(--j${i})"><b>${esc(G.lados[i])}</b>${G.tA?`<br><span class="disc">${lista(i?G.tB:G.tA)}</span>`:""}</div>`).join("")}</div>`;
+  const msg=G.venc!=null?`<p class="q">${esc(G.lados[G.venc])} venceu!</p>`:`<p class="etq">Vez de ${esc(G.lados[G.vez])} · toque no palito a partir do qual quer tirar</p>`;
+  const rows=G.rows.map((q,r)=>`<div class="fileira"><small>${q}</small>${Array.from({length:q},(_,k)=>`<button class="palito ${G.sel&&G.sel.r===r&&k>=G.sel.k?"sel":""}" aria-label="fileira ${r+1}, palito ${k+1}" ${G.venc!=null?"disabled":""} onclick="G.sel={r:${r},k:${k}};rj()"></button>`).join("")}</div>`).join("");
+  const n=G.sel?G.rows[G.sel.r]-G.sel.k:0;
+  return topo+msg+rows+(G.sel&&G.venc==null?bt(`Tirar ${n} palito${n>1?"s":""}`,"plTira()")+btSec("Cancelar","G.sel=null;rj()"):"")
+    +`<p class="disc">Quem tirar o último palito ${G.modo==="perde"?"perde":"ganha"}.</p>`+(G.venc!=null?bt("Revanche","G.prim=1-G.prim;plNova();rj()")+btSec("Terminar","sairJogo(true)"):"");
+}};
+function plNova(){ G.rows=G.classico?[1,3,5,7]:Array.from({length:3+Math.floor(R()*3)},()=>1+Math.floor(R()*8)); G.vez=G.prim; G.sel=null; G.venc=null; G.p="jogo"; G.fala="Começa "+G.lados[G.vez]+"."; }
+function plTira(){ const {r,k}=G.sel; G.rows[r]=k; G.sel=null;
+  if(G.rows.every(q=>q===0)){ G.venc=G.modo==="perde"?1-G.vez:G.vez; pt(G.lados[G.venc],1); G.fala=G.lados[G.venc]+" venceu!"; }
+  else G.vez=1-G.vez; rj(); }
+
+/* ================= 15 · LEILÃO ÀS CEGAS ================= */
+IMPL.leilao_as_cegas={ ini(G){ G.vista=false; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Leilão às cegas</p><p>Cada um tem os lances de 1 a 10. Os prêmios de 1 a 10 aparecem um por rodada. O maior lance leva; empate no maior, o prêmio acumula.</p>
+    <label class="marca"><input type="checkbox" ${G.vista?"checked":""} onchange="G.vista=this.checked"> Prêmios à vista: mostrar desde o início a ordem de todos</label>${bt("Começar","lcIni();rj()")}`;
+  const valor=G.prem[G.k]+G.acum;
+  const maos=`<div class="caixa"><h3>Lances que restam</h3>${G.jog.map((n,i)=>`<div><b>${esc(n)}</b> <span class="disc">${G.maos[i].join(" ")}</span> · ${G.pts[n]||0} pts</div>`).join("")}</div>`;
+  if(G.p==="premio") return `<p class="etq">Rodada ${G.k+1} de 10</p><p>Prêmio desta rodada</p><p class="q grande">${valor}${G.acum?` <span class="disc" style="font-size:.4em">(${G.prem[G.k]} + ${G.acum} acumulado)</span>`:""}</p>
+    ${G.vista?`<p class="disc">Próximos: ${G.prem.slice(G.k+1).join(", ")||"—"}</p>`:""}${maos}${bt("Lances em segredo","lcLances()")}`;
+  if(G.p==="revela") return `<p class="etq">Rodada ${G.k+1} · prêmio ${G.ultValor}</p><table class="tabela">${G.jog.map((n,i)=>`<tr><td>${esc(n)}</td><td class="${G.ganh===i?"ganha":""}">${G.lances[i]}</td></tr>`).join("")}</table>
+    <p class="q">${G.ganh>=0?esc(G.jog[G.ganh])+" leva "+G.ultValor+".":"Empate no maior lance: o prêmio acumula."}</p>${bt(G.k>=9?"Ver o resultado":"Próximo prêmio","lcProx()")}`;
+  return `<p class="q">Fim do leilão</p><div class="caixa">${placarHTML(false)}</div>${bt("Terminar","sairJogo(true)")}`;
+}};
+function lcIni(){ G.maos=G.jog.map(()=>[1,2,3,4,5,6,7,8,9,10]); G.prem=emb([1,2,3,4,5,6,7,8,9,10]); G.k=0; G.acum=0; G.jog.forEach(n=>G.pts[n]=0); G.fala="Prêmio: "+G.prem[0]; G.p="premio"; }
+function lcLances(){ G.lances=[]; const valor=G.prem[G.k]+G.acum;
+  segredos(G.jog.map((n,i)=>({quem:n, html:()=>`<p>Prêmio: <b>${valor}</b></p><p>Seu lance:</p>${escolhas(G.maos[i].map(v=>[v,String(v)]),"nums")}`,
+    ok:()=>{ if(G.sec.val==null){ toast("Escolha um lance."); return false; } G.lances[i]=G.sec.val; }})), lcRevela); rj(); }
+function lcRevela(){ G.jog.forEach((_,i)=>{ G.maos[i]=G.maos[i].filter(v=>v!==G.lances[i]); });
+  const mx=Math.max(...G.lances), quem=G.lances.map((v,i)=>v===mx?i:-1).filter(i=>i>=0); G.ultValor=G.prem[G.k]+G.acum;
+  if(quem.length===1){ G.ganh=quem[0]; pt(G.jog[G.ganh],G.ultValor); G.acum=0; G.fala=G.jog[G.ganh]+" leva "+G.ultValor+"."; }
+  else { G.ganh=-1; G.acum=G.ultValor; G.fala="Empate. O prêmio acumula."; } G.p="revela"; }
+function lcProx(){ G.k++; if(G.k>=10){ G.fala="Fim do leilão."; G.p="fim"; } else { G.fala="Prêmio: "+(G.prem[G.k]+G.acum); G.p="premio"; } rj(); }
+
+/* ================= 16 · DOIS TERÇOS ================= */
+IMPL.dois_tercos={ ini(G){ G.metade=false; G.cegas=false; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Dois terços</p><p>Cada um escolhe em segredo um número de 0 a 100. Vence quem chegar mais perto de dois terços da média de todos. Cinco rodadas.</p>
+    <label class="marca"><input type="checkbox" ${G.metade?"checked":""} onchange="G.metade=this.checked"> Metade: o alvo é metade da média</label>
+    <label class="marca"><input type="checkbox" ${G.cegas?"checked":""} onchange="G.cegas=this.checked"> Às cegas: não mostrar os números de cada um</label>${bt("Começar","G.rod=1;G.p='rodada';G.fala='Rodada 1.';rj()")}`;
+  const nomeAlvo=G.metade?"metade":"dois terços";
+  if(G.p==="rodada") return `<p class="etq">Rodada ${G.rod} de 5</p><p class="q">Escolham um número de 0 a 100.</p><p>O alvo será ${nomeAlvo} da média de todos os números.</p>${bt("Números em segredo","dtSeg()")}`;
+  if(G.p==="revela") return `<p class="etq">Rodada ${G.rod} de 5</p><p>Média: <b>${G.media.toFixed(1)}</b> · Alvo (${nomeAlvo}): <b>${G.alvo.toFixed(1)}</b></p>
+    <p class="q">${lista(G.venc)} ${G.venc.length>1?"empataram":"venceu"}.</p>
+    ${G.cegas?"":`<table class="tabela">${G.res.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="${G.venc.includes(n)?"ganha":""}">${v}</td></tr>`).join("")}</table>`}
+    <p class="disc">Conversem um minuto sobre o que cada um pensou.</p>${bt(G.rod>=5?"Ver o resultado":"Próxima rodada","dtProx()")}`;
+  return `<p class="q">Fim</p><div class="caixa">${placarHTML(false)}</div>${bt("Terminar","sairJogo(true)")}`;
+}};
+function dtSeg(){ G.nums={};
+  segredos(G.jog.map(n=>({quem:n, html:()=>`<label for="dn">Seu número (0 a 100)</label><input type="number" id="dn" min="0" max="100" step="1" inputmode="numeric">`,
+    ok:()=>{ const raw=$("#dn").value, v=Number(raw); if(raw===""||!Number.isInteger(v)||v<0||v>100){ toast("Um número inteiro de 0 a 100."); return false; } G.nums[n]=v; }})),
+  ()=>{ const vs=Object.values(G.nums); G.media=vs.reduce((a,b)=>a+b,0)/vs.length; G.alvo=G.media*(G.metade?.5:2/3);
+    const d=n=>Math.abs(G.nums[n]-G.alvo), m=Math.min(...G.jog.map(d)); G.venc=G.jog.filter(n=>Math.abs(d(n)-m)<1e-9); G.venc.forEach(n=>pt(n,1));
+    G.res=G.jog.map(n=>[n,G.nums[n]]).sort((a,b)=>Math.abs(a[1]-G.alvo)-Math.abs(b[1]-G.alvo));
+    G.fala="O alvo era "+G.alvo.toFixed(1).replace(".",",")+". "+G.venc.join(" e ")+(G.venc.length>1?" empataram.":" venceu."); G.p="revela"; }); rj(); }
+function dtProx(){ if(G.rod>=5){ G.fala="Fim."; G.p="fim"; } else { G.rod++; G.fala="Rodada "+G.rod+"."; G.p="rodada"; } rj(); }
+
+/* ================= 17 · CAMPOS DE FEIJÃO ================= */
+IMPL.campos_de_feijao={ ini(G){ G.nc=3; G.p="opcoes"; }, tela(G){
+  if(G.p==="opcoes") return `<p class="q">Campos de feijão</p><p>A cada rodada, cada um divide em segredo seus feijões entre os campos. Em cada campo, quem pôs mais leva os pontos dele. Cinco rodadas.</p>
+    <div class="chips"><button class="chip ${G.nc===3?"on":""}" onclick="G.nc=3;rj()">3 campos · 12 feijões</button><button class="chip ${G.nc===4?"on":""}" onclick="G.nc=4;rj()">4 campos · 15 feijões</button></div>${bt("Começar","G.tot=G.nc===3?12:15;G.rod=1;G.jog.forEach(n=>G.pts[n]=0);cpRodada();rj()")}`;
+  const L="ABCD".slice(0,G.nc).split("");
+  if(G.p==="rodada") return `<p class="etq">Rodada ${G.rod} de 5</p><p class="q">Quanto vale cada campo</p><table class="tabela"><tr>${L.map(c=>`<th>Campo ${c}</th>`).join("")}</tr><tr>${G.val.map(v=>`<td><b>${v}</b> pt${v>1?"s":""}</td>`).join("")}</tr></table>
+    <div class="caixa"><h3>Placar</h3>${placarHTML(false)}</div>${bt("Dividir os feijões em segredo","cpSeg()")}`;
+  if(G.p==="revela") return `<p class="etq">Rodada ${G.rod} de 5</p><table class="tabela"><tr><th></th>${L.map((c,j)=>`<th>${c} (${G.val[j]})</th>`).join("")}</tr>
+    ${G.jog.map((n,i)=>`<tr><td>${esc(n)}</td>${G.divs[i].map((v,j)=>`<td class="${G.donoC[j]===i?"ganha":""}">${v}</td>`).join("")}</tr>`).join("")}</table>
+    <p>${L.map((c,j)=>`Campo ${c}: ${G.donoC[j]>=0?esc(G.jog[G.donoC[j]]):"empate"}`).join(" · ")}</p>${bt(G.rod>=5?"Ver o resultado":"Próxima rodada","cpProx()")}`;
+  return `<p class="q">Fim</p><div class="caixa">${placarHTML(false)}</div>${bt("Terminar","sairJogo(true)")}`;
+}};
+function cpRodada(){ G.val=Array.from({length:G.nc},()=>1+Math.floor(R()*4)); G.fala="Rodada "+G.rod+". Campos valem "+G.val.join(", ")+"."; G.p="rodada"; }
+function cpMais(c,d){ const s=G.sec, soma=s.div.reduce((a,b)=>a+b,0); if(d>0&&soma>=G.tot) return; s.div[c]=Math.max(0,s.div[c]+d); rj(); }
+function cpSeg(){ G.divs=[]; const L="ABCD".slice(0,G.nc).split("");
+  segredos(G.jog.map((n,i)=>({quem:n, html:()=>{ if(!G.sec.div) G.sec.div=Array(G.nc).fill(0); const soma=G.sec.div.reduce((a,b)=>a+b,0);
+      return `${L.map((c,j)=>`<div class="campo"><span>Campo ${c} <span class="disc">vale ${G.val[j]}</span></span><button onclick="cpMais(${j},-1)">−</button><b>${G.sec.div[j]}</b><button onclick="cpMais(${j},1)">+</button></div>`).join("")}
+      <p class="${soma===G.tot?"":"aviso"}">${soma===G.tot?"Todos os feijões no lugar.":"Faltam "+(G.tot-soma)+" feijões."}</p>`; },
+    ok:()=>{ if(G.sec.div.reduce((a,b)=>a+b,0)!==G.tot){ toast("Use todos os "+G.tot+" feijões."); return false; } G.divs[i]=G.sec.div.slice(); G.sec.div=null; }})),
+  ()=>{ G.donoC=G.val.map((v,j)=>{ const col=G.divs.map(d=>d[j]), mx=Math.max(...col), q=col.map((x,i)=>x===mx?i:-1).filter(i=>i>=0); return q.length===1&&mx>0?q[0]:-1; });
+    G.donoC.forEach((d,j)=>{ if(d>=0) pt(G.jog[d],G.val[j]); }); G.fala="Revelação."; G.p="revela"; }); rj(); }
+function cpProx(){ if(G.rod>=5){ G.fala="Fim."; G.p="fim"; } else { G.rod++; cpRodada(); } rj(); }
+
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(){
+  if(S.boas) return;
+  S.boas=true; save();
+  fFicha({c:"var(--terra)", icone:ICO.ritual, kicker:"Bem-vindos", titulo:"Varanda",
+    corpo:`<p>Jogos para jogar juntos, à mesa, no sofá ou no carro. O celular dá as cartas; quem joga são vocês.</p>
+      <p>Tem jogos para conhecer melhor quem está perto, para se expressar, cooperar, negociar, desconfiar, disputar e pensar.</p>
+      <p>Comece dizendo quem está na mesa. Tudo fica guardado só neste aparelho.</p>`,
+    classeFechar:"bt sec", botoes:`<button class="bt" onclick="fFechar();irAba('mesa')">Montar a mesa</button>`});
+}
+
+/* ================= INÍCIO ================= */
+noiteDeHoje();
+render();
+boasVindas();
+if("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden){ if(G) acordado(true); else render(); } });
+</script>
+</body>
+</html>
