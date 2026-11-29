@@ -1,6 +1,6 @@
 /* Service worker da Varanda: guarda o aplicativo para funcionar sem internet.
    A versão muda a cada atualização (atualizar.sh), e o cache antigo é descartado. */
-const VERSAO="varanda-20261128-193922";
+const VERSAO="varanda-20261128-214943";
 const ESSENCIAIS=["./","./index.html","./manifest.webmanifest","./icone.svg","./icone-180.png","./icone-192.png","./icone-512.png","./icone-mascara-512.png"];
 
 self.addEventListener("install",e=>{
