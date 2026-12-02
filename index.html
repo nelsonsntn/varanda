@@ -468,6 +468,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
+    "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
+    "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
   {"id": "2026-12-01-b", "titulo": "Quarta leva: 48 jogos, Caixa e chaves da noite", "itens": ["Doze jogos novos. Com dados e cartas: Dado mentiroso, Três dados uma história, Porquinho, General, Carta na testa e Contra a ampulheta.", "Novo naipe Personagens, para viver papéis: Oráculo, Almoço de família, Sem mestre, Dois estranhos, Cartas de longe e Aventura em família (para os pequenos). Antes de cada um, o ritual de entrar na história, com o sinal “Corta”.", "Nova aba Caixa: dados, dados de história, ampulheta, quem começa, moeda, times, placar, papéis secretos e baralho, para qualquer jogo.", "Em Noite, “Ajustar a noite”: escolham naipes, clima, profundidade, tipo de cabeça e o material que há na mesa. Dá para salvar cada combinação como perfil do grupo."]},
   {"id": "2026-12-01", "titulo": "Nova seção: Notícias", "itens": ["Nova seção Notícias nos ajustes (⚙), com o que mudou em cada atualização.", "Quando houver novidade, aparece um ponto no ⚙ e, uma vez, um aviso discreto no pé da tela."]},
   {"id": "2026-11-28-c", "titulo": "Terceira leva: 36 jogos", "itens": ["Nove jogos novos: Sintonia, Torre de palitos, Espelho, Conserto, Missão secreta da semana, Na pele de, Fronteira, Mancala e Go.", "Mancala e Go com tabuleiro no celular, ou no papel e na caixa de ovos, com placar.", "Fronteira com mapa, fases e calculadora de batalha."]},
@@ -826,6 +829,7 @@ function telaAjustes(){
   const a=S.aj;
   return `<h1 class="tit">Ajustes</h1>
    <div class="cartao link" onclick="fNoticias()"><span><b>Notícias</b><small class="fni-sub" style="display:block;color:var(--suave);font-size:.85em">${fNotiResumo()}</small></span><span><span class="fni-ponto"></span>›</span></div>
+    <div class="cartao link" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><span><b>← Voltar ao Largo</b><small style="display:block;color:var(--suave);font-size:.85em">Todos os apps num lugar só</small></span><span>›</span></div>
    <div class="cartao link" onclick="fichaComoUsar()"><b>Como usar</b><span>›</span></div>
    <div class="cartao link" onclick="fichaRituais()"><b>Rituais da noite</b><span>›</span></div>
    <div class="cartao"><label>Voz</label>
