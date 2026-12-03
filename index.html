@@ -76,6 +76,8 @@ button{font:inherit;color:inherit}
 main{flex:1;padding:0 16px 48px}
 main h1.tit{font-size:1.45em;margin:.2em 0 .5em}
 .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:16px;margin:0 0 14px}
+.cartao.mais-dia{display:block;width:100%;text-align:left;border-style:dashed;margin-top:18px;cursor:pointer;font:inherit;color:inherit}
+.cartao.mais-dia b{display:block;font-size:1.1em}
 .cartao.link{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .bt{display:inline-block;background:var(--acao);color:var(--acao-texto);-webkit-text-fill-color:var(--acao-texto);border:0;border-radius:10px;padding:12px 18px;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
 .bt.sec{background:transparent;color:var(--terra);-webkit-text-fill-color:var(--terra);border:1.5px solid var(--terra)}
@@ -693,6 +695,10 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Noite mais limpa", itens:[
+    "A Noite agora mostra só a tiragem de hoje.",
+    "No fim dela, “＋ Acrescentar à noite” leva a outro jogo à escolha, aos rituais e à Caixa."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora a Varanda fica em clarejo.com.br/varanda, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -814,12 +820,12 @@ function topoHTML(){
   return `<div class="f-cab dois"><h1>Varanda</h1><p>Jogos para a família e os amigos</p>
     <button class="f-cfg f-ferr" aria-label="Caixa: dados, ampulheta, placar e mais" title="Caixa"${ABA==="caixa"?' aria-current="page"':""} onclick="irAba('caixa')">${ICO_CAIXA}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA==="ajustes"?' aria-current="page"':""} onclick="irAba('ajustes')">⚙</button></div>
-    <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${ABA===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+    <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${(ABA==="mais"?"noite":ABA)===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
 function render(){
   aplicarAjustes();
   $("#topo").innerHTML=topoHTML();
-  $("#main").innerHTML=({noite:telaNoite, jogos:telaJogos, mesa:telaMesa, caixa:telaCaixa, ajustes:telaAjustes})[ABA]();
+  $("#main").innerHTML=({noite:telaNoite, jogos:telaJogos, mesa:telaMesa, mais:telaMais, caixa:telaCaixa, ajustes:telaAjustes})[ABA]();
 }
 function irAba(k){ ABA=k; render(); window.scrollTo(0,0); }
 
@@ -861,7 +867,7 @@ function fichaComoUsar(){
   fFicha({c:"var(--terra)", icone:ICO.ritual, kicker:"Varanda", titulo:"Como usar",
     corpo:`<p>A Varanda não é o lugar da conversa: é quem dá as cartas. O celular fica na mesa ou passa de mão em mão, e as pessoas jogam umas com as outras.</p>
     <p><b>Mesa.</b> Cadastre quem joga e marque quem está hoje. A faixa de idade serve para escolher jogos e perguntas que cabem em todos. Quando o app sorteia quem fala, dá a vez a quem foi chamado menos.</p>
-    <p><b>Noite.</b> Diga quanto tempo vocês têm e o app monta a sequência: um jogo para aquecer, um ou mais para aprofundar e o fechamento com o Elogio certeiro.</p>
+    <p><b>Noite.</b> Diga quanto tempo vocês têm e o app monta a sequência: um jogo para aquecer, um ou mais para aprofundar e o fechamento com o Elogio certeiro. No fim, <b>Acrescentar à noite</b> leva a outro jogo, aos rituais e à Caixa.</p>
     <p><b>Chaves.</b> Em “Ajustar a noite”, escolham o clima, a profundidade, o tipo de cabeça, os naipes e o material que há na mesa. A tiragem respeita as chaves, e dá para salvar cada combinação como um perfil do grupo.</p>
     <p><b>Jogos.</b> Os ${FICHAS.filter(pronto).length} jogos em oito naipes. Toque numa carta para ver como se joga e começar.</p>
     <p><b>Caixa</b> (o ícone ao lado da ⚙). Dados, dados de história, ampulheta, sorteio de quem começa, moeda, times, placar, papéis secretos e baralho, para qualquer jogo, inclusive os que vocês já conhecem.</p>
@@ -940,8 +946,16 @@ function telaNoite(){
   fundo.forEach((f,i)=>{ h+=cartaJogo(f,{rotulo:i?"E depois":"Aprofundar"}); });
   h+=fCarta({c:"var(--n-ritual)", icone:ICO.ritual, naipe:"Ritual", titulo:"Elogio certeiro", sub:"para fechar", passo:"Algo específico que alguém fez hoje e você admirou.", acao:"fichaRitual('fechamento')", rotulo:"Fechar"});
   h+=`</div><button class="bt sec" onclick="noiteDeHoje().seed++;save();render()">Outra tiragem</button>
-    <p class="disc" style="margin-top:16px">Depois de um jogo de desconfiança, negociação ou disputa, o app lembra o ritual “Desfazer o papel”. Os rituais estão em ⚙.</p>`;
+    <button class="cartao mais-dia" onclick="irAba('mais')"><b>＋ Acrescentar à noite</b><span class="disc">outro jogo à escolha, os rituais, a Caixa</span></button>`;
   return h;
+}
+/* Acrescentar à noite: o que não é da tiragem sai da Noite e fica aqui */
+function telaMais(){
+  return `<button class="lnk" onclick="irAba('noite')">← Noite</button><h2 class="tit" style="margin:.4em 0 .2em">Acrescentar à noite</h2>
+   <p class="disc">A tiragem já basta. Isto é para quando quiserem mais, ou outra coisa.</p>
+   <div class="cartao link" onclick="irAba('jogos')"><span><b>Outro jogo à escolha</b><small style="display:block;color:var(--suave);font-size:.85em">Todos os jogos, por naipe</small></span><span>›</span></div>
+   <div class="cartao link" onclick="fichaRituais()"><span><b>Rituais da noite</b><small style="display:block;color:var(--suave);font-size:.85em">Para abrir, para fechar e para desfazer o papel depois de um jogo de desconfiança ou disputa</small></span><span>›</span></div>
+   <div class="cartao link" onclick="irAba('caixa')"><span><b>A Caixa</b><small style="display:block;color:var(--suave);font-size:.85em">Dados, ampulheta, quem começa, times, placar e baralho</small></span><span>›</span></div>`;
 }
 
 /* ================= JOGOS ================= */
