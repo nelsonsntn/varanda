@@ -385,8 +385,9 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
    Uso no app:
      fSomIniciar("galpao")      — id: largo, clareira, mirante, coxia, oficina,
                                    varanda, galpao, claraboia, claustro, jardim
-     A abertura toca uma vez ao abrir (no primeiro toque, se o navegador não
-     deixar antes) e de novo ao voltar depois de 10 min fora. A transição
+     A abertura toca uma vez ao abrir. Se o navegador segura o som até um toque,
+     aparece a tela Entrar (ícone, nome, rua do app); tocar nela toca a abertura.
+     Vale também ao voltar depois de 10 min fora. A transição
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
@@ -502,9 +503,56 @@ function tocar(tipo,alvo){
 }
 function tocaAbertura(){
   querAbertura=false;
+  fechaEntrada();
   if(!APP||!ligado()||tocouAbertura)return;
   tocouAbertura=true;ultimaAbertura=Date.now();
   try{S[APP].abrir(ctx.currentTime+0.03);}catch(e){}
+}
+
+/* ---------- tela de entrada: só aparece quando o navegador segura o som até um toque ---------- */
+const ENTRADA={
+  largo:{nome:"Largo",rua:"A praça de todos os apps",cor:"#1f2326",fundo:"#ebe7df"},
+  clareira:{nome:"Clareira",rua:"Corpo",cor:"#3d5a4a",fundo:"#f3ede2"},
+  mirante:{nome:"Mirante",rua:"Contemplação",cor:"#7a5a2e",fundo:"#e4eee1"},
+  coxia:{nome:"Coxia",rua:"Expressão",cor:"#791F1F",fundo:"#141312",tinta:"#efe6d4"},
+  oficina:{nome:"Oficina",rua:"Trabalho",cor:"#2f5d8a",fundo:"#dde8f3"},
+  varanda:{nome:"Varanda",rua:"Convívio",cor:"#a5492f",fundo:"#f4e5dd"},
+  claraboia:{nome:"Claraboia",rua:"Belas artes",cor:"#5b4b8a",fundo:"#f5f2ea"},
+  galpao:{nome:"Galpão",rua:"Mãos",cor:"#4b5563",fundo:"#e6e6e2"},
+  claustro:{nome:"Claustro",rua:"Estudo",cor:"#6b6658",fundo:"#efece4"},
+  jardim:{nome:"Jardim",rua:"Vida em comum",cor:"#7d6a4f",fundo:"#f1ece3"}
+};
+let entradaEl=null;
+function mostraEntrada(){
+  if(entradaEl||tocouAbertura||!ligado())return;
+  if(!document.body){document.addEventListener("DOMContentLoaded",mostraEntrada,{once:true});return;}
+  const e=ENTRADA[APP];if(!e)return;
+  if(!document.getElementById("fsom-css")){
+    const st=document.createElement("style");st.id="fsom-css";
+    st.textContent=`.fsom-entrada{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      padding:24px;text-align:center;background:var(--fe-fundo);color:var(--fe-tinta);cursor:pointer;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent}
+      .fsom-entrada.sai{opacity:0;pointer-events:none}
+      .fsom-entrada img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+      .fsom-entrada h1{margin:6px 0 0;font:600 2.4rem/1.1 Fraunces,Georgia,serif;color:var(--fe-tinta);letter-spacing:.01em}
+      .fsom-entrada p{margin:0;font:400 1rem/1.4 "Source Sans 3",system-ui,sans-serif;opacity:.7}
+      .fsom-entrada button{margin-top:18px;font:600 1.05rem "Source Sans 3",system-ui,sans-serif;border:0;border-radius:999px;padding:12px 38px;
+        background:var(--fe-cor);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+      .fsom-entrada button:focus-visible{outline:3px solid var(--fe-tinta);outline-offset:3px}
+      @media (prefers-reduced-motion:reduce){.fsom-entrada{transition:none}}`;
+    document.head.appendChild(st);
+  }
+  const d=document.createElement("div");
+  d.className="fsom-entrada";d.setAttribute("role","dialog");d.setAttribute("aria-label",e.nome);
+  d.style.setProperty("--fe-fundo",e.fundo);d.style.setProperty("--fe-tinta",e.tinta||"#1f2326");d.style.setProperty("--fe-cor",e.cor);
+  d.innerHTML=`<img src="icone.svg" alt="" onerror="this.remove()"><h1>${e.nome}</h1><p>${e.rua}</p><button type="button">Entrar</button>`;
+  // qualquer toque na tela entra (o pointerdown geral já acorda o áudio)
+  d.addEventListener("click",ev=>{ev.stopPropagation();abertura();fechaEntrada();});
+  document.body.appendChild(d);entradaEl=d;
+  try{d.querySelector("button").focus({preventScroll:true});}catch(err){}
+}
+function fechaEntrada(){
+  const d=entradaEl;if(!d)return;entradaEl=null;
+  d.classList.add("sai");setTimeout(()=>d.remove(),400);
 }
 function abertura(){
   if(tocouAbertura||!ligado())return;
@@ -519,6 +567,8 @@ window.fSomIniciar=function(id){
   if(!(navigator.getAutoplayPolicy&&navigator.getAutoplayPolicy("audiocontext")==="disallowed")){
     try{abertura();}catch(e){}
   }
+  // se o navegador segurou o som, mostra a tela Entrar (some sozinha se o som acordar)
+  if(!tocouAbertura&&ligado()&&(window.AudioContext||window.webkitAudioContext))mostraEntrada();
   const primeiro=()=>{abertura();};
   document.addEventListener("pointerdown",primeiro,{capture:true});
   document.addEventListener("keydown",primeiro,{capture:true});
@@ -532,7 +582,7 @@ window.fSomIniciar=function(id){
   // voltar depois de 10 min fora: abertura de novo
   document.addEventListener("visibilitychange",()=>{
     if(document.hidden){saiuEm=Date.now();return;}
-    if(saiuEm&&Date.now()-saiuEm>600000){tocouAbertura=false;if(ctx&&ctx.state==="running")abertura();}
+    if(saiuEm&&Date.now()-saiuEm>600000){tocouAbertura=false;abertura();if(!tocouAbertura)mostraEntrada();}
   });
   marcaEstado();
 };
@@ -646,6 +696,7 @@ const NOTICIAS = [
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora a Varanda tem som próprio ao abrir: três notas de marimba subindo. Ao trocar de aba, um dado rolando na mesa.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",
+    "Quando o celular segura o som até o primeiro toque, o app abre com uma tela Entrar: um toque e ele soa.",
     "Os sons são curtos e baixos. Para desligar, vá em ⚙ → Sons; a escolha vale para todos os apps."]},
   {id:"2026-12-02-cx", titulo:"A Caixa subiu", itens:[
     "A Caixa saiu das abas e agora fica no alto, ao lado da engrenagem, como nos outros apps da família.",
