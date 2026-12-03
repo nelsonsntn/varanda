@@ -120,6 +120,8 @@ label.marca{font-weight:400;display:flex;gap:8px;align-items:flex-start}
 .vez small{font-size:.7em;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);font-weight:600}
 .vez b{font-size:1.2em}
 .aviso{background:var(--terra-fundo);border-radius:10px;padding:8px 12px;margin:6px 0}
+.f-cab .f-cfg.f-ferr{right:50px;display:flex;align-items:center;justify-content:center}
+.f-cab.dois h1,.f-cab.dois p{padding-right:102px}
 .caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin:10px 0}
 .caixa h3{margin:0 0 4px;font-family:Fraunces,Georgia,serif;font-weight:600}
 .passe{text-align:center;padding-top:10px}
@@ -468,6 +470,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02-cx", titulo:"A Caixa subiu", itens:[
+    "A Caixa saiu das abas e agora fica no alto, ao lado da engrenagem, como nos outros apps da família.",
+    "Dentro dela continua tudo: dados, dados de história, ampulheta, quem começa, moeda, times, placar, papéis secretos e baralho."]},
   {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
     "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
     "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
@@ -566,13 +571,15 @@ async function acordado(on){ try{ if(on && "wakeLock" in navigator) WL=await nav
 
 /* ================= NAVEGAÇÃO ================= */
 let ABA="noite";
-const ABAS=[["noite","Noite"],["jogos","Jogos"],["mesa","Mesa"],["caixa","Caixa"]];
+const ABAS=[["noite","Noite"],["jogos","Jogos"],["mesa","Mesa"]];
+const ICO_CAIXA='<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg>';
 function aplicarAjustes(){
   if(S.aj.tema==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme=S.aj.tema;
   document.body.classList.toggle("grande", S.aj.letra==="grande");
 }
 function topoHTML(){
-  return `<div class="f-cab"><h1>Varanda</h1><p>Jogos para a família e os amigos</p>
+  return `<div class="f-cab dois"><h1>Varanda</h1><p>Jogos para a família e os amigos</p>
+    <button class="f-cfg f-ferr" aria-label="Caixa: dados, ampulheta, placar e mais" title="Caixa"${ABA==="caixa"?' aria-current="page"':""} onclick="irAba('caixa')">${ICO_CAIXA}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA==="ajustes"?' aria-current="page"':""} onclick="irAba('ajustes')">⚙</button></div>
     <div class="f-abas" role="tablist">${ABAS.map(([k,n])=>`<button role="tab" aria-selected="${ABA===k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
@@ -624,7 +631,7 @@ function fichaComoUsar(){
     <p><b>Noite.</b> Diga quanto tempo vocês têm e o app monta a sequência: um jogo para aquecer, um ou mais para aprofundar e o fechamento com o Elogio certeiro.</p>
     <p><b>Chaves.</b> Em “Ajustar a noite”, escolham o clima, a profundidade, o tipo de cabeça, os naipes e o material que há na mesa. A tiragem respeita as chaves, e dá para salvar cada combinação como um perfil do grupo.</p>
     <p><b>Jogos.</b> Os ${FICHAS.filter(pronto).length} jogos em oito naipes. Toque numa carta para ver como se joga e começar.</p>
-    <p><b>Caixa.</b> Dados, dados de história, ampulheta, sorteio de quem começa, moeda, times, placar, papéis secretos e baralho, para qualquer jogo, inclusive os que vocês já conhecem.</p>
+    <p><b>Caixa</b> (o ícone ao lado da ⚙). Dados, dados de história, ampulheta, sorteio de quem começa, moeda, times, placar, papéis secretos e baralho, para qualquer jogo, inclusive os que vocês já conhecem.</p>
     <p><b>Segredos.</b> Quando aparecer “Passe o celular para…”, só essa pessoa olha. Ela toca para ver e depois esconde de novo.</p>
     <p><b>Materiais.</b> Alguns jogos pedem coisas simples: papel e lápis, papeizinhos, palitos ou feijões.</p>
     <p><b>Voz.</b> O botão 🔊 lê em voz alta as perguntas e os avisos públicos (nunca os segredos). Em ⚙ dá para ligar a leitura automática, boa para o carro.</p>
